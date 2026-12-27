@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Serpent Tide — Hunter vs. Runner</title>
+<style>
+  :root {
+    --bg: #0c1312;
+    --panel: #131f1d;
+    --panel-2: #182724;
+    --border: #283f3a;
+    --tile-a: #1b2b28;
+    --tile-b: #223531;
+    --tile-num: #789990;
+    --text: #e8f1ee;
+    --muted: #8ea9a1;
+    --gold: #e7b854;
+    --gold-soft: rgba(231, 184, 84, 0.22);
+    --venom: #5fe277;
+    --venom-dark: rgba(20, 74, 34, 0.82);
+    --danger: #f05a5b;
+    --danger-soft: rgba(240, 90, 91, 0.24);
+    --runner-a: #4fd1e8;
+    --runner-b: #f4be5e;
+    --runner-c: #f5829a;
+    --stalker: #f05252;
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(44, 96, 80, 0.26), transparent 44%),
+      radial-gradient(circle at 86% 88%, rgba(120, 34, 38, 0.2), transparent 46%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12, 19, 18, 0.88);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .brand h1 span {
+    color: var(--venom);
+  }
+
+  .brand .tag {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill-group {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .pill-group button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pill-group button.active {
+    background: #27443d;
+    color: var(--text);
+  }
+
+  .icon-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .icon-btn:hover {
+    background: var(--panel-2);
+    border-color: #3d6159;
+  }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) 340px;
+    gap: 18px;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 20px 24px;
+    align-items: start;
+  }
+
+  .board-shell {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 16px;
+    background: #101a18;
+    border: 2px solid #2e4b44;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    width: 100%;
+    height: 100%;
+  }
+
+  .tile {
+    position: relative;
+    border: 1px solid rgba(40, 63, 58, 0.38);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 3px 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--tile-num);
+    transition: background 0.25s ease, box-shadow 0.2s ease;
+    cursor: default;
+  }
+
+  .tile.alt-a { background: var(--tile-a); }
+  .tile.alt-b { background: var(--tile-b); }
+
+  .tile.goal {
+    background: linear-gradient(135deg, #3c5426, #5e4b19);
+    color: #fff3c4;
+    box-shadow: inset 0 0 18px rgba(231, 184, 84, 0.45);
+  }
+
+  .tile.goal::after {
+    content: "EXIT";
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    color: #ffe399;
+    font-weight: 800;
+  }
+
+  .tile.start::after {
+    content: "START";
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    font-size: 0.48rem;
+    letter-spacing: 0.05em;
+    color: rgba(180, 220, 208, 0.65);
+  }
+
+  .tile.focus-tile::before {
+    content: "◆";
+    position: absolute;
+    bottom: 4px;
+    right: 5px;
+    font-size: 0.62rem;
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(231, 184, 84, 0.65);
+  }
+
+  .tile.flood-warn {
+    box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.65);
+    animation: warnPulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes warnPulse {
+    0%, 100% { box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.35), inset 0 0 16px rgba(95, 226, 119, 0.08); }
+    50% { box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.85), inset 0 0 22px rgba(95, 226, 119, 0.25); }
+  }
+
+  .tile.flooded {
+    background: linear-gradient(180deg, rgba(24, 92, 42, 0.9), rgba(14, 58, 28, 0.95)) !important;
+    border-color: rgba(95, 226, 119, 0.25);
+    color: rgba(130, 224, 150, 0.45);
+  }
+
+  .tile.preview-target {
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2.5px #4fd1e8, inset 0 0 20px rgba(79, 209, 232, 0.35);
+    z-index: 4;
+  }
+
+  .tile.preview-ladder {
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2.5px var(--gold), inset 0 0 22px rgba(231, 184, 84, 0.42);
+    z-index: 4;
+  }
+
+  .tile.preview-snake {
+    cursor: pointer;
+    box-shadow: inset 0 0 0 2.5px var(--danger), inset 0 0 22px rgba(240, 90, 91, 0.42);
+    z-index: 4;
+  }
+
+  .board-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .tide-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%;
+    background: linear-gradient(180deg, rgba(95, 226, 119, 0.3) 0%, rgba(22, 92, 42, 0.62) 22%, rgba(9, 44, 22, 0.78) 100%);
+    border-top: 2px solid rgba(118, 245, 140, 0.85);
+    box-shadow: 0 -8px 26px rgba(95, 226, 119, 0.35);
+    pointer-events: none;
+    z-index: 8;
+    transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pieces-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 12;
+  }
+
+  .pawn {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: #0b1413;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
+    transform: translate(-50%, -50%);
+    transition: left 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.08), top 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.08), transform 0.2s ease, opacity 0.25s ease;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 15;
+  }
+
+  .pawn.runner-selected {
+    transform: translate(-50%, -50%) scale(1.22);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 0 22px rgba(79, 209, 232, 0.85), 0 8px 18px rgba(0, 0, 0, 0.6);
+    z-index: 19;
+  }
+
+  .pawn.runner-done {
+    opacity: 0.52;
+    filter: saturate(0.45);
+  }
+
+  .pawn.stalker {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: linear-gradient(135deg, #d9383b, #6f1519);
+    border: 2px solid #ffb3b3;
+    color: #fff;
+    cursor: default;
+    z-index: 17;
+    box-shadow: 0 0 14px rgba(240, 82, 82, 0.45), 0 6px 14px rgba(0, 0, 0, 0.65);
+  }
+
+  .pawn.stalker span {
+    transform: rotate(-45deg);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .stalker-intent-badge {
+    position: absolute;
+    transform: translate(-50%, -145%);
+    background: rgba(20, 8, 10, 0.92);
+    border: 1px solid rgba(240, 82, 82, 0.78);
+    color: #ffb8b8;
+    font-size: 0.56rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .preview-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px dashed #4fd1e8;
+    background: rgba(79, 209, 232, 0.2);
+    color: #eafcff;
+    font-size: 0.64rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 14;
+    animation: pinBob 1.1s ease-in-out infinite;
+  }
+
+  @keyframes pinBob {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -58%) scale(1.1); }
+  }
+
+  .banner-toast {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(12, 20, 18, 0.94);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 28;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .banner-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .banner-toast.danger { border-color: var(--danger); color: #ffd1d1; }
+  .banner-toast.good { border-color: var(--gold); color: #fff1c2; }
+  .banner-toast.tide { border-color: var(--venom); color: #d3ffdb; }
+
+  /* Sidebar HUD */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-box {
+    background: var(--panel-2);
+    border: 1px solid rgba(40, 63, 58, 0.7);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .stat-box .val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .stat-box .lbl {
+    font-size: 0.63rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 3px;
+  }
+
+  .tide-bar-wrap {
+    margin-top: 10px;
+  }
+
+  .tide-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    margin-bottom: 5px;
+    color: #c2dfd4;
+    font-weight: 600;
+  }
+
+  .tide-bar {
+    height: 8px;
+    background: #0d1614;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #26423a;
+  }
+
+  .tide-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #279e49, #69f084);
+    transition: width 0.35s ease;
+  }
+
+  .phase-badge {
+    font-size: 0.66rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(79, 209, 232, 0.16);
+    color: #8ce7f7;
+    border: 1px solid rgba(79, 209, 232, 0.38);
+  }
+
+  .phase-badge.swarm {
+    background: rgba(240, 82, 82, 0.18);
+    color: #ffb1b1;
+    border-color: rgba(240, 82, 82, 0.48);
+  }
+
+  .runners-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .runner-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  }
+
+  .runner-row:hover:not(.disabled) {
+    border-color: #4c7b71;
+    background: #1d312d;
+  }
+
+  .runner-row.selected {
+    border-color: #4fd1e8;
+    background: rgba(79, 209, 232, 0.1);
+    box-shadow: 0 0 0 1px rgba(79, 209, 232, 0.35);
+  }
+
+  .runner-row.disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
+
+  .runner-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .runner-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0b1413;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .runner-meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .runner-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .runner-sub {
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .runner-status {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #c8dad4;
+  }
+
+  .runner-status.escaped { color: #ffe799; background: rgba(231, 184, 84, 0.18); }
+  .runner-status.dead { color: #ff9c9c; background: rgba(240, 82, 82, 0.16); }
+  .runner-status.moved { color: #8ea9a1; }
+
+  .dice-pool {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .die-btn {
+    flex: 1;
+    aspect-ratio: 1 / 0.82;
+    max-height: 58px;
+    border-radius: 11px;
+    background: linear-gradient(160deg, #243b36, #192926);
+    border: 2px solid #3c5f57;
+    color: var(--text);
+    font-size: 1.45rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s, opacity 0.2s;
+    position: relative;
+  }
+
+  .die-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .die-btn.selected {
+    border-color: #4fd1e8;
+    background: linear-gradient(160deg, #224a52, #173036);
+    box-shadow: 0 0 16px rgba(79, 209, 232, 0.38);
+    transform: translateY(-2px);
+  }
+
+  .die-btn:disabled {
+    opacity: 0.24;
+    cursor: default;
+    transform: none;
+  }
+
+  .die-mod {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    font-size: 0.56rem;
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.35fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tactic-btn {
+    background: var(--panel-2);
+    border: 1px solid #36564f;
+    color: var(--text);
+    border-radius: 9px;
+    padding: 7px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .tactic-btn .cost {
+    font-size: 0.6rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .tactic-btn:hover:not(:disabled) {
+    background: #233a35;
+    border-color: var(--gold);
+  }
+
+  .tactic-btn:disabled {
+    opacity: 0.36;
+    cursor: default;
+  }
+
+  .preview-hint {
+    font-size: 0.74rem;
+    color: #c2dad2;
+    background: rgba(12, 20, 18, 0.7);
+    border: 1px solid rgba(40, 63, 58, 0.7);
+    border-radius: 9px;
+    padding: 7px 9px;
+    margin-bottom: 9px;
+    min-height: 36px;
+    line-height: 1.35;
+  }
+
+  .preview-hint .good { color: var(--gold); font-weight: 700; }
+  .preview-hint .bad { color: #ff8e8e; font-weight: 700; }
+  .preview-hint .safe { color: #84e8f7; font-weight: 700; }
+
+  .primary-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2fb59a, #1d8a78);
+    color: #071916;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(47, 181, 154, 0.28);
+    transition: transform 0.12s, filter 0.15s, opacity 0.2s;
+  }
+
+  .primary-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .primary-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+  }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 108px;
+    overflow-y: auto;
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .log-item {
+    padding: 2px 0;
+    border-bottom: 1px solid rgba(40, 63, 58, 0.3);
+  }
+
+  .log-item:first-child { color: #dceae5; font-weight: 600; }
+  .log-item.danger { color: #ff9c9c; }
+  .log-item.good { color: #f6d57a; }
+  .log-item.tide { color: #8ff2a2; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Modal / Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 11, 10, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--panel);
+    border: 1px solid #3c5d56;
+    border-radius: 16px;
+    max-width: 440px;
+    width: 100%;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal h2 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .modal p, .modal li {
+    font-size: 0.84rem;
+    color: #b7cfc7;
+    line-height: 1.48;
+  }
+
+  .modal ul {
+    margin: 10px 0 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .modal .end-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0 16px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .secondary-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .secondary-btn:hover { background: #213632; }
+
+  @media (max-width: 900px) {
+    main {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .board-shell {
+      max-width: 560px;
+    }
+    .sidebar {
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>SERPENT <span>TIDE</span></h1>
+      <span class="tag">1 vs. The Swarm · Prototype</span>
+    </div>
+    <div class="header-controls">
+      <div class="pill-group" id="diffGroup" title="Difficulty">
+        <button data-diff="scout">Scout</button>
+        <button data-diff="hunter" class="active">Hunter</button>
+        <button data-diff="swarm">Swarm</button>
+      </div>
+      <button class="icon-btn" id="muteBtn" title="Toggle Sound">Sound: On</button>
+      <button class="icon-btn" id="helpBtn" title="How to Play">?</button>
+      <button class="icon-btn" id="restartBtn" title="Restart (R)">Restart</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="board-shell" id="boardShell">
+      <div class="board-grid" id="boardGrid"></div>
+      <svg class="board-svg" id="boardSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+      <div class="tide-overlay" id="tideOverlay"></div>
+      <div class="pieces-layer" id="piecesLayer"></div>
+      <div class="banner-toast" id="bannerToast"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">
+          <span>Match Status</span>
+          <span class="phase-badge" id="phaseBadge">YOUR TURN</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="val" id="statEscaped" style="color: var(--gold);">0 / 2</div>
+            <div class="lbl">Escaped</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="statFocus" style="color: #7ee3f5;">3</div>
+            <div class="lbl">Focus ◆</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="statTurn">1</div>
+            <div class="lbl">Turn</div>
+          </div>
+        </div>
+        <div class="tide-bar-wrap">
+          <div class="tide-bar-meta">
+            <span>Venom Tide · Row <strong id="tideRowText">0</strong>/10</span>
+            <span id="tideCountText" style="color: var(--venom);">Floods in 3</span>
+          </div>
+          <div class="tide-bar">
+            <div class="tide-bar-fill" id="tideBarFill" style="width: 33%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Your Runners</span>
+          <span style="font-size: 0.65rem; color: var(--muted);">Goal: Escape 2 of 3</span>
+        </div>
+        <div class="runners-list" id="runnersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Dice Pool &amp; Tactics</span>
+          <span style="font-size: 0.65rem; color: var(--muted);">Click tile or Move</span>
+        </div>
+        <div class="dice-pool" id="dicePool"></div>
+        <div class="action-row">
+          <button class="tactic-btn" id="nudgeDownBtn" title="Decrease selected die by 1 (ArrowDown)">
+            <span>Die −1</span>
+            <span class="cost">1 Focus</span>
+          </button>
+          <button class="tactic-btn" id="nudgeUpBtn" title="Increase selected die by 1 (ArrowUp)">
+            <span>Die +1</span>
+            <span class="cost">1 Focus</span>
+          </button>
+          <button class="tactic-btn" id="baitBtn" title="Pull nearest Stalker 2 tiles toward selected Runner">
+            <span>Bait Whistle</span>
+            <span class="cost">2 Focus</span>
+          </button>
+        </div>
+        <div class="preview-hint" id="previewHint">Select a Runner and a die to preview your move.</div>
+        <button class="primary-btn" id="moveBtn">Move Selected Runner</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Field Log</span>
+        </div>
+        <div class="log-list" id="logList"></div>
+        <div class="legend" style="margin-top: 10px;">
+          <span><i class="swatch" style="background: var(--gold);"></i>Ladder / ◆ Focus</span>
+          <span><i class="swatch" style="background: var(--danger);"></i>Snake / Stalker</span>
+          <span><i class="swatch" style="background: var(--venom);"></i>Venom Tide</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <h2>How to Play — Serpent Tide</h2>
+      <p>Guide <strong>3 Runners</strong> from tile <strong>1</strong> to <strong>100</strong> while outsmarting <strong>3 Stalkers</strong> and the rising <strong>Venom Tide</strong>.</p>
+      <ul>
+        <li><strong>Escape at least 2 of 3</strong> Runners to win (3/3 is a Perfect Escape). Lose 2 and the Swarm wins.</li>
+        <li><strong>Dice Drafting:</strong> Each turn you roll one die per active Runner. Assign each die to any unmoved Runner in any order.</li>
+        <li><strong>Focus (◆):</strong> Earn <strong>+1 Focus</strong> on safe tiles and <strong>+2</strong> on ◆ tiles. Spend Focus to nudge a die (<strong>±1</strong>) or blow the <strong>Bait Whistle</strong> (lures the nearest Stalker 2 tiles toward your selected Runner).</li>
+        <li><strong>Telegraphed Stalkers:</strong> Diamonds show which Runner each Stalker hunts and its next step range. If a Stalker catches a Runner, it <strong>hurls them back 7 tiles</strong>—into the Tide if flooded!</li>
+        <li><strong>Venom Tide:</strong> Rises 1 row every few turns (4/3/2 by difficulty). Any Runner on a flooded row is dissolved.</li>
+        <li><strong>Controls:</strong> Click pawns/dice or use <code>1-3</code>, <code>↑/↓</code> (nudge), <code>Enter</code> (move), <code>R</code> (restart).</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="primary-btn" id="closeHelpBtn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="endModal">
+    <div class="modal">
+      <h2 id="endTitle">Victory!</h2>
+      <p id="endDesc">Your Runners escaped the Swarm.</p>
+      <div class="end-stats">
+        <div class="stat-box">
+          <div class="val" id="endEscaped" style="color: var(--gold);">0/3</div>
+          <div class="lbl">Escaped</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="endTurns">0</div>
+          <div class="lbl">Turns</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="endTide" style="color: var(--venom);">0</div>
+          <div class="lbl">Rows Flooded</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="playAgainBtn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // === BOARD DEFINITION (all 28 snake/ladder endpoints are unique) ===
+  const LADDERS = {
+    4: 25,
+    13: 46,
+    29: 52,
+    42: 63,
+    57: 76,
+    68: 89,
+    79: 96
+  };
+
+  const SNAKES = {
+    27: 7,
+    35: 16,
+    54: 31,
+    66: 44,
+    74: 48,
+    87: 59,
+    98: 72
+  };
+
+  const FOCUS_TILES = new Set([8, 19, 34, 49, 61, 77, 85, 92]);
+
+  const DIFFICULTIES = {
+    scout:  { label: 'Scout',  tideInterval: 4, stalkerSteps: [2, 2, 2], startFocus: 4, knockback: 6 },
+    hunter: { label: 'Hunter', tideInterval: 3, stalkerSteps: [2, 2, 3], startFocus: 3, knockback: 7 },
+    swarm:  { label: 'Swarm',  tideInterval: 2, stalkerSteps: [3, 3, 3], startFocus: 3, knockback: 8 }
+  };
+
+  const RUNNER_META = [
+    { id: 0, code: 'A', name: 'Runner A', color: '#4fd1e8' },
+    { id: 1, code: 'B', name: 'Runner B', color: '#f4be5e' },
+    { id: 2, code: 'C', name: 'Runner C', color: '#f5829a' }
+  ];
+
+  const STALKER_META = [
+    { id: 0, code: 'S1', name: 'Fang', start: 38 },
+    { id: 1, code: 'S2', name: 'Coil', start: 62 },
+    { id: 2, code: 'S3', name: 'Apex', start: 84 }
+  ];
+
+  // === AUDIO (Web Audio API synth, zero external files) ===
+  let audioCtx = null;
+  let muted = false;
+
+  function ensureAudio() {
+    if (muted) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function tone(freq, dur = 0.1, type = 'sine', vol = 0.08, endFreq = null, delay = 0) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  const sfx = {
+    step() { tone(360, 0.07, 'triangle', 0.06, 520); },
+    ladder() {
+      tone(392, 0.14, 'triangle', 0.08, 494, 0);
+      tone(523, 0.14, 'triangle', 0.08, 659, 0.09);
+      tone(784, 0.22, 'sine', 0.09, 880, 0.18);
+    },
+    snake() {
+      tone(520, 0.28, 'sawtooth', 0.045, 160);
+      tone(320, 0.22, 'triangle', 0.04, 120, 0.08);
+    },
+    bite() {
+      tone(190, 0.18, 'sawtooth', 0.09, 68);
+      tone(140, 0.22, 'square', 0.05, 55, 0.06);
+    },
+    focus() { tone(660, 0.12, 'sine', 0.07, 990); },
+    bait() {
+      tone(580, 0.14, 'triangle', 0.07, 740, 0);
+      tone(740, 0.16, 'triangle', 0.07, 520, 0.12);
+    },
+    tide() {
+      tone(110, 0.45, 'sawtooth', 0.04, 165);
+      tone(220, 0.3, 'sine', 0.05, 140, 0.12);
+    },
+    escape() {
+      tone(523, 0.14, 'triangle', 0.09, 523, 0);
+      tone(659, 0.14, 'triangle', 0.09, 659, 0.1);
+      tone(784, 0.26, 'sine', 0.1, 1046, 0.2);
+    },
+    win() {
+      [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.24, 'triangle', 0.09, f, i * 0.11));
+    },
+    lose() {
+      [330, 277, 220, 146].forEach((f, i) => tone(f, 0.28, 'sawtooth', 0.05, f * 0.9, i * 0.14));
+    }
+  };
+
+  // === COORDINATE HELPERS ===
+  function tileToRC(tile) {
+    const idx = tile - 1;
+    const rowFromBottom = Math.floor(idx / 10); // 0 = bottom (1-10), 9 = top (91-100)
+    const offset = idx % 10;
+    const col = rowFromBottom % 2 === 0 ? offset : 9 - offset;
+    const rowFromTop = 9 - rowFromBottom;
+    return { row: rowFromTop, col, rowNum: rowFromBottom + 1 };
+  }
+
+  function tileCenterPct(tile) {
+    const { row, col } = tileToRC(tile);
+    return { x: (col + 0.5) * 10, y: (row + 0.5) * 10 };
+  }
+
+  function tileRowNum(tile) {
+    return Math.floor((tile - 1) / 10) + 1;
+  }
+
+  // === GAME STATE ===
+  let difficulty = 'hunter';
+  let state = null;
+  let toastTimer = null;
+
+  const boardGridEl = document.getElementById('boardGrid');
+  const boardSvgEl = document.getElementById('boardSvg');
+  const tideOverlayEl = document.getElementById('tideOverlay');
+  const piecesLayerEl = document.getElementById('piecesLayer');
+  const runnersListEl = document.getElementById('runnersList');
+  const dicePoolEl = document.getElementById('dicePool');
+  const previewHintEl = document.getElementById('previewHint');
+  const moveBtnEl = document.getElementById('moveBtn');
+  const nudgeDownBtn = document.getElementById('nudgeDownBtn');
+  const nudgeUpBtn = document.getElementById('nudgeUpBtn');
+  const baitBtn = document.getElementById('baitBtn');
+  const logListEl = document.getElementById('logList');
+  const bannerToastEl = document.getElementById('bannerToast');
+  const phaseBadgeEl = document.getElementById('phaseBadge');
+  const statEscapedEl = document.getElementById('statEscaped');
+  const statFocusEl = document.getElementById('statFocus');
+  const statTurnEl = document.getElementById('statTurn');
+  const tideRowTextEl = document.getElementById('tideRowText');
+  const tideCountTextEl = document.getElementById('tideCountText');
+  const tideBarFillEl = document.getElementById('tideBarFill');
+
+  const tileEls = new Map();
+
+  function initBoardDOM() {
+    boardGridEl.innerHTML = '';
+    tileEls.clear();
+    for (let r = 0; r < 10; r++) {
+      for (let c = 0; c < 10; c++) {
+        const rowFromBottom = 9 - r;
+        const colInRow = rowFromBottom % 2 === 0 ? c : 9 - c;
+        const tileNum = rowFromBottom * 10 + colInRow + 1;
+        const el = document.createElement('div');
+        el.className = 'tile ' + ((r + c) % 2 === 0 ? 'alt-a' : 'alt-b');
+        if (tileNum === 100) el.classList.add('goal');
+        if (tileNum === 1) el.classList.add('start');
+        if (FOCUS_TILES.has(tileNum)) el.classList.add('focus-tile');
+        el.textContent = tileNum;
+        el.dataset.tile = tileNum;
+        el.addEventListener('click', () => onTileClick(tileNum));
+        boardGridEl.appendChild(el);
+        tileEls.set(tileNum, el);
+      }
+    }
+    drawBoardOverlay();
+  }
+
+  function drawBoardOverlay(intents = [], previewPath = null) {
+    const parts = [];
+    parts.push(`<defs>
+      <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#e7b854" flood-opacity="0.55"/>
+      </filter>
+      <filter id="shadowDark" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.6"/>
+      </filter>
+      <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,1 L7,4 L0,7 Z" fill="#f05a5b"/>
+      </marker>
+    </defs>`);
+
+    // Ladders
+    for (const [fromStr, to] of Object.entries(LADDERS)) {
+      const from = Number(fromStr);
+      const a = tileCenterPct(from);
+      const b = tileCenterPct(to);
+      const x1 = a.x * 10, y1 = a.y * 10;
+      const x2 = b.x * 10, y2 = b.y * 10;
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      const nx = -dy / len * 13, ny = dx / len * 13;
+
+      parts.push(`<g filter="url(#shadowDark)">`);
+      // Rails
+      parts.push(`<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="#9e6d24" stroke-width="9" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}" stroke="#9e6d24" stroke-width="9" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="#e7b854" stroke-width="4" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}" stroke="#e7b854" stroke-width="4" stroke-linecap="round"/>`);
+      // Rungs
+      const steps = Math.max(4, Math.round(len / 46));
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const rx = x1 + dx * t;
+        const ry = y1 + dy * t;
+        parts.push(`<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/>`);
+      }
+      parts.push(`</g>`);
+    }
+
+    // Snakes (curved serpentine body)
+    for (const [headStr, tail] of Object.entries(SNAKES)) {
+      const head = Number(headStr);
+      const a = tileCenterPct(head);
+      const b = tileCenterPct(tail);
+      const x1 = a.x * 10, y1 = a.y * 10;
+      const x2 = b.x * 10, y2 = b.y * 10;
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      const nx = -dy / len, ny = dx / len;
+      const amp = Math.min(48, Math.max(24, len * 0.14));
+      const c1x = x1 + dx * 0.3 + nx * amp;
+      const c1y = y1 + dy * 0.3 + ny * amp;
+      const c2x = x1 + dx * 0.68 - nx * amp;
+      const c2y = y1 + dy * 0.68 - ny * amp;
+      const pathD = `M ${x1} ${y1} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${x2} ${y2}`;
+
+      parts.push(`<g filter="url(#shadowDark)">`);
+      parts.push(`<path d="${pathD}" fill="none" stroke="#531719" stroke-width="16" stroke-linecap="round"/>`);
+      parts.push(`<path d="${pathD}" fill="none" stroke="#d44345" stroke-width="10" stroke-linecap="round"/>`);
+      parts.push(`<path d="${pathD}" fill="none" stroke="#ff9473" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.8"/>`);
+      // Snake head
+      parts.push(`<circle cx="${x1}" cy="${y1}" r="12" fill="#e8494c" stroke="#470e10" stroke-width="3"/>`);
+      parts.push(`<circle cx="${x1 - 4}" cy="${y1 - 3}" r="2.3" fill="#ffe98a"/>`);
+      parts.push(`<circle cx="${x1 + 4}" cy="${y1 - 3}" r="2.3" fill="#ffe98a"/>`);
+      parts.push(`<path d="M ${x1} ${y1 + 10} L ${x1 - 4} ${y1 + 17} M ${x1} ${y1 + 10} L ${x1 + 4} ${y1 + 17}" stroke="#ff6c7b" stroke-width="2"/>`);
+      // Tail dot
+      parts.push(`<circle cx="${x2}" cy="${y2}" r="4.5" fill="#9c292b"/>`);
+      parts.push(`</g>`);
+    }
+
+    // Stalker telegraphed intent arcs
+    for (const intent of intents) {
+      if (!intent.targetRunner || intent.nextTile === intent.fromTile) continue;
+      const a = tileCenterPct(intent.fromTile);
+      const b = tileCenterPct(intent.nextTile);
+      parts.push(`<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" stroke="#f05a5b" stroke-width="4" stroke-dasharray="8 6" opacity="0.8" marker-end="url(#arrowRed)"/>`);
+    }
+
+    // Selected runner move preview jump arc
+    if (previewPath) {
+      const a = tileCenterPct(previewPath.from);
+      const b = tileCenterPct(previewPath.land);
+      parts.push(`<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" stroke="#4fd1e8" stroke-width="4.5" stroke-dasharray="9 6" opacity="0.9"/>`);
+      if (previewPath.final !== previewPath.land) {
+        const c = tileCenterPct(previewPath.final);
+        const col = previewPath.kind === 'ladder' ? '#e7b854' : '#f05a5b';
+        parts.push(`<line x1="${b.x * 10}" y1="${b.y * 10}" x2="${c.x * 10}" y2="${c.y * 10}" stroke="${col}" stroke-width="5" stroke-dasharray="6 5" opacity="0.95"/>`);
+      }
+    }
+
+    boardSvgEl.innerHTML = parts.join('');
+  }
+
+  // === STATE MANAGEMENT ===
+  function newGame() {
+    const cfg = DIFFICULTIES[difficulty];
+    state = {
+      turn: 1,
+      phase: 'player', // 'player' | 'swarm' | 'over'
+      busy: false,
+      focus: cfg.startFocus,
+      tideRow: 0,
+      turnsUntilTide: cfg.tideInterval,
+      runners: RUNNER_META.map(m => ({
+        ...m,
+        tile: 1,
+        status: 'active', // 'active' | 'escaped' | 'dead'
+        movedThisTurn: false
+      })),
+      stalkers: STALKER_META.map((m, idx) => ({
+        ...m,
+        tile: m.start,
+        speed: cfg.stalkerSteps[idx]
+      })),
+      dice: [],
+      selectedRunnerId: 0,
+      selectedDieIdx: 0,
+      logs: []
+    };
+    rollDiceForTurn();
+    addLog(`New game (${cfg.label}). Escape 2 of 3 Runners before the Tide catches you!`, 'good');
+    document.getElementById('endModal').classList.remove('open');
+    render();
+  }
+
+  function rollDiceForTurn() {
+    const active = state.runners.filter(r => r.status === 'active');
+    state.dice = active.map(() => ({
+      value: 1 + Math.floor(Math.random() * 6),
+      used: false,
+      mod: 0
+    }));
+    active.forEach(r => (r.movedThisTurn = false));
+    autoSelectNext();
+  }
+
+  function autoSelectNext() {
+    const nextRunner = state.runners.find(r => r.status === 'active' && !r.movedThisTurn);
+    state.selectedRunnerId = nextRunner ? nextRunner.id : null;
+    const nextDieIdx = state.dice.findIndex(d => !d.used);
+    state.selectedDieIdx = nextDieIdx >= 0 ? nextDieIdx : null;
+  }
+
+  function addLog(text, cls = '') {
+    state.logs.unshift({ text, cls });
+    if (state.logs.length > 18) state.logs.pop();
+  }
+
+  function showToast(text, cls = '') {
+    bannerToastEl.textContent = text;
+    bannerToastEl.className = 'banner-toast show' + (cls ? ' ' + cls : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      bannerToastEl.classList.remove('show');
+    }, 1850);
+  }
+
+  function computePreview(runner, die) {
+    if (!runner || !die || runner.status !== 'active' || runner.movedThisTurn || die.used) return null;
+    const from = runner.tile;
+    const raw = from + die.value;
+    const land = Math.min(100, raw);
+    let final = land;
+    let kind = 'normal';
+    if (land === 100) {
+      kind = 'escape';
+    } else if (LADDERS[land]) {
+      final = LADDERS[land];
+      kind = 'ladder';
+    } else if (SNAKES[land]) {
+      final = SNAKES[land];
+      kind = 'snake';
+    }
+    const focusGain = kind === 'normal' ? (FOCUS_TILES.has(final) ? 2 : 1) : 0;
+    const stalkerThreat = state.stalkers.some(s => Math.abs(s.tile - final) <= s.speed && final < 100);
+    return { from, land, final, kind, focusGain, stalkerThreat, rolled: die.value };
+  }
+
+  function computeStalkerIntents() {
+    const activeRunners = state.runners.filter(r => r.status === 'active');
+    return state.stalkers.map(s => {
+      if (activeRunners.length === 0) return { stalker: s, fromTile: s.tile, nextTile: s.tile, targetRunner: null };
+      // Pick closest active runner by track distance (tie-break higher tile = closer to goal)
+      let target = activeRunners[0];
+      let bestDist = Math.abs(target.tile - s.tile);
+      for (const r of activeRunners) {
+        const d = Math.abs(r.tile - s.tile);
+        if (d < bestDist || (d === bestDist && r.tile > target.tile)) {
+          target = r;
+          bestDist = d;
+        }
+      }
+      const dir = target.tile > s.tile ? 1 : target.tile < s.tile ? -1 : 0;
+      const move = Math.min(s.speed, bestDist);
+      const nextTile = s.tile + dir * move;
+      return { stalker: s, fromTile: s.tile, nextTile, targetRunner: target, willStrike: nextTile === target.tile };
+    });
+  }
+
+  function onTileClick(tileNum) {
+    if (!state || state.phase !== 'player' || state.busy) return;
+    const runner = state.runners[state.selectedRunnerId];
+    const die = state.dice[state.selectedDieIdx];
+    const prev = computePreview(runner, die);
+    if (prev && (tileNum === prev.land || tileNum === prev.final)) {
+      executeMove();
+    }
+  }
+
+  function sleep(ms) {
+    return new Promise(res => setTimeout(res, ms));
+  }
+
+  async function executeMove() {
+    if (state.phase !== 'player' || state.busy) return;
+    const runner = state.runners[state.selectedRunnerId];
+    const die = state.dice[state.selectedDieIdx];
+    const prev = computePreview(runner, die);
+    if (!prev) return;
+
+    state.busy = true;
+    die.used = true;
+    runner.movedThisTurn = true;
+    runner.tile = prev.land;
+    sfx.step();
+    render();
+    await sleep(340);
+
+    if (prev.kind === 'escape') {
+      runner.status = 'escaped';
+      state.focus += 2;
+      sfx.escape();
+      addLog(`${runner.name} escaped through Tile 100! (+2 Focus morale)`, 'good');
+      showToast(`${runner.name} Escaped!`, 'good');
+      render();
+      await sleep(360);
+    } else if (prev.kind === 'ladder') {
+      runner.tile = prev.final;
+      sfx.ladder();
+      addLog(`${runner.name} climbed ladder ${prev.land} → ${prev.final}!`, 'good');
+      showToast(`Ladder ${prev.land} → ${prev.final}`, 'good');
+      render();
+      await sleep(380);
+    } else if (prev.kind === 'snake') {
+      runner.tile = prev.final;
+      sfx.snake();
+      addLog(`${runner.name} hit snake ${prev.land} → ${prev.final}!`, 'danger');
+      showToast(`Snake Bite! ↓ ${prev.final}`, 'danger');
+      render();
+      await sleep(380);
+      if (tileRowNum(runner.tile) <= state.tideRow) {
+        runner.status = 'dead';
+        addLog(`${runner.name} fell straight into the Venom Tide!`, 'danger');
+        showToast(`${runner.name} dissolved!`, 'danger');
+        render();
+        await sleep(360);
+      }
+    } else {
+      state.focus += prev.focusGain;
+      if (prev.focusGain === 2) {
+        sfx.focus();
+        addLog(`${runner.name} reached ◆ Tile ${prev.final} (+2 Focus).`, 'good');
+        showToast('+2 Focus ◆', 'good');
+      } else {
+        addLog(`${runner.name} moved to ${prev.final} (+1 Focus).`);
+      }
+      render();
+      await sleep(160);
+    }
+
+    if (checkEndGame()) {
+      state.busy = false;
+      render();
+      return;
+    }
+
+    const remainingActive = state.runners.filter(r => r.status === 'active' && !r.movedThisTurn);
+    const remainingDice = state.dice.filter(d => !d.used);
+
+    if (remainingActive.length === 0 || remainingDice.length === 0) {
+      await runSwarmTurn();
+    } else {
+      autoSelectNext();
+      state.busy = false;
+      render();
+    }
+  }
+
+  async function runSwarmTurn() {
+    state.phase = 'swarm';
+    state.busy = true;
+    render();
+    await sleep(320);
+
+    const cfg = DIFFICULTIES[difficulty];
+    // Move each stalker sequentially toward its target
+    for (const s of state.stalkers) {
+      const activeRunners = state.runners.filter(r => r.status === 'active');
+      if (activeRunners.length === 0) break;
+
+      let target = activeRunners[0];
+      let bestDist = Math.abs(target.tile - s.tile);
+      for (const r of activeRunners) {
+        const d = Math.abs(r.tile - s.tile);
+        if (d < bestDist || (d === bestDist && r.tile > target.tile)) {
+          target = r;
+          bestDist = d;
+        }
+      }
+
+      const dir = target.tile > s.tile ? 1 : target.tile < s.tile ? -1 : 0;
+      const move = Math.min(s.speed, bestDist);
+      if (move > 0) {
+        s.tile += dir * move;
+        sfx.step();
+        render();
+        await sleep(320);
+      }
+
+      // Check strike on any active runner at same tile
+      const struck = state.runners.filter(r => r.status === 'active' && r.tile === s.tile);
+      for (const victim of struck) {
+        const backTo = Math.max(1, victim.tile - cfg.knockback);
+        victim.tile = backTo;
+        sfx.bite();
+        addLog(`${s.name} struck ${victim.name}! Knocked back to ${backTo}.`, 'danger');
+        showToast(`${s.name} hit ${victim.name}! -${cfg.knockback}`, 'danger');
+        render();
+        await sleep(360);
+        if (tileRowNum(victim.tile) <= state.tideRow) {
+          victim.status = 'dead';
+          addLog(`${victim.name} was hurled into the Venom Tide and lost!`, 'danger');
+          showToast(`${victim.name} lost to Tide!`, 'danger');
+          render();
+          await sleep(340);
+        }
+      }
+    }
+
+    if (checkEndGame()) {
+      state.busy = false;
+      render();
+      return;
+    }
+
+    // Venom Tide countdown
+    state.turnsUntilTide -= 1;
+    if (state.turnsUntilTide <= 0 && state.tideRow < 10) {
+      state.tideRow += 1;
+      state.turnsUntilTide = cfg.tideInterval;
+      sfx.tide();
+      addLog(`VENOM TIDE surged over Row ${state.tideRow}!`, 'tide');
+      showToast(`Tide Flooded Row ${state.tideRow}!`, 'tide');
+      // Check dissolved runners
+      for (const r of state.runners) {
+        if (r.status === 'active' && tileRowNum(r.tile) <= state.tideRow) {
+          r.status = 'dead';
+          addLog(`${r.name} was swallowed by the rising Venom Tide!`, 'danger');
+        }
+      }
+      render();
+      await sleep(550);
+    }
+
+    if (checkEndGame()) {
+      state.busy = false;
+      render();
+      return;
+    }
+
+    // Next player turn
+    state.turn += 1;
+    state.phase = 'player';
+    rollDiceForTurn();
+    state.busy = false;
+    render();
+  }
+
+  function nudgeDie(delta) {
+    if (!state || state.phase !== 'player' || state.busy) return;
+    if (state.focus < 1) return;
+    const die = state.dice[state.selectedDieIdx];
+    if (!die || die.used) return;
+    const nextVal = die.value + delta;
+    if (nextVal < 1 || nextVal > 6) return;
+    die.value = nextVal;
+    die.mod += delta;
+    state.focus -= 1;
+    sfx.focus();
+    addLog(`Spent 1 Focus to nudge die to ${die.value}.`);
+    render();
+  }
+
+  function useBaitWhistle() {
+    if (!state || state.phase !== 'player' || state.busy) return;
+    if (state.focus < 2) return;
+    const runner = state.runners[state.selectedRunnerId];
+    if (!runner || runner.status !== 'active') return;
+    // Find nearest stalker
+    let nearest = state.stalkers[0];
+    let best = Math.abs(nearest.tile - runner.tile);
+    for (const s of state.stalkers) {
+      const d = Math.abs(s.tile - runner.tile);
+      if (d < best) {
+        nearest = s;
+        best = d;
+      }
+    }
+    if (best === 0) return;
+    const dir = runner.tile > nearest.tile ? 1 : -1;
+    // Pull up to 2 tiles toward runner, stop 1 tile short if right next to it
+    const pull = Math.min(2, Math.max(0, best - 1));
+    if (pull <= 0) {
+      showToast('Stalker already adjacent!', 'danger');
+      return;
+    }
+    nearest.tile += dir * pull;
+    state.focus -= 2;
+    sfx.bait();
+    addLog(`Bait Whistle lured ${nearest.name} ${pull} tile${pull > 1 ? 's' : ''} toward ${runner.name}.`, 'good');
+    showToast(`Lured ${nearest.name} → ${nearest.tile}`, 'good');
+    render();
+  }
+
+  function checkEndGame() {
+    const escaped = state.runners.filter(r => r.status === 'escaped').length;
+    const dead = state.runners.filter(r => r.status === 'dead').length;
+    const active = state.runners.filter(r => r.status === 'active').length;
+
+    if (escaped >= 2 && active === 0) {
+      finishGame(true, escaped);
+      return true;
+    }
+    if (escaped >= 3) {
+      finishGame(true, escaped);
+      return true;
+    }
+    if (dead >= 2 || (active === 0 && escaped < 2)) {
+      finishGame(false, escaped);
+      return true;
+    }
+    return false;
+  }
+
+  function finishGame(won, escaped) {
+    state.phase = 'over';
+    const titleEl = document.getElementById('endTitle');
+    const descEl = document.getElementById('endDesc');
+    if (won) {
+      sfx.win();
+      titleEl.textContent = escaped === 3 ? 'Perfect Escape! (3/3)' : 'Victory! Swarm Outsmarted';
+      descEl.textContent = escaped === 3
+        ? 'Incredible tactics — every single Runner cleared Tile 100 alive!'
+        : 'Two Runners slipped past the Swarm and survived the rising Venom Tide.';
+    } else {
+      sfx.lose();
+      titleEl.textContent = 'Swarm Victory';
+      descEl.textContent = 'Too many Runners were claimed by the Venom Tide. Rethink your bait and ladder timing!';
+    }
+    document.getElementById('endEscaped').textContent = `${escaped}/3`;
+    document.getElementById('endTurns').textContent = state.turn;
+    document.getElementById('endTide').textContent = `${state.tideRow}/10`;
+    document.getElementById('endModal').classList.add('open');
+  }
+
+  // === RENDER ===
+  function render() {
+    if (!state) return;
+    const cfg = DIFFICULTIES[difficulty];
+    const escapedCount = state.runners.filter(r => r.status === 'escaped').length;
+    const runner = state.runners[state.selectedRunnerId];
+    const die = state.dice[state.selectedDieIdx];
+    const preview = state.phase === 'player' ? computePreview(runner, die) : null;
+    const intents = computeStalkerIntents();
+
+    // Update tiles classes
+    const nextFloodRow = state.tideRow + 1;
+    for (const [num, el] of tileEls.entries()) {
+      el.classList.remove('flooded', 'flood-warn', 'preview-target', 'preview-ladder', 'preview-snake');
+      const rNum = tileRowNum(num);
+      if (rNum <= state.tideRow) el.classList.add('flooded');
+      else if (rNum === nextFloodRow && state.turnsUntilTide === 1) el.classList.add('flood-warn');
+    }
+
+    if (preview) {
+      const landEl = tileEls.get(preview.land);
+      const finalEl = tileEls.get(preview.final);
+      const cls = preview.kind === 'ladder' ? 'preview-ladder' : preview.kind === 'snake' ? 'preview-snake' : 'preview-target';
+      if (landEl) landEl.classList.add(cls);
+      if (finalEl && preview.final !== preview.land) finalEl.classList.add(cls);
+    }
+
+    // Tide visual height
+    tideOverlayEl.style.height = `${state.tideRow * 10}%`;
+
+    // SVG overlay
+    drawBoardOverlay(intents, preview);
+
+    // Pieces layer (pawns + intent badges + preview pin)
+    piecesLayerEl.innerHTML = '';
+
+    // Offsets when multiple pieces share a tile
+    const byTile = new Map();
+    for (const r of state.runners) {
+      if (r.status !== 'active') continue;
+      if (!byTile.has(r.tile)) byTile.set(r.tile, []);
+      byTile.get(r.tile).push({ type: 'runner', obj: r });
+    }
+    for (const s of state.stalkers) {
+      if (!byTile.has(s.tile)) byTile.set(s.tile, []);
+      byTile.get(s.tile).push({ type: 'stalker', obj: s });
+    }
+
+    const offsets = {
+      1: [[0, 0]],
+      2: [[-1.9, -0.8], [1.9, 0.8]],
+      3: [[-2.1, 1.3], [2.1, 1.3], [0, -2.0]],
+      4: [[-2, -1.6], [2, -1.6], [-2, 1.6], [2, 1.6]]
+    };
+
+    for (const [tileNum, list] of byTile.entries()) {
+      const center = tileCenterPct(tileNum);
+      const offs = offsets[Math.min(4, list.length)];
+      list.forEach((entry, i) => {
+        const [ox, oy] = offs[i % offs.length];
+        const px = center.x + ox;
+        const py = center.y + oy;
+        const el = document.createElement('div');
+        if (entry.type === 'runner') {
+          const r = entry.obj;
+          el.className = 'pawn'
+            + (state.phase === 'player' && state.selectedRunnerId === r.id ? ' runner-selected' : '')
+            + (r.movedThisTurn ? ' runner-done' : '');
+          el.style.left = `${px}%`;
+          el.style.top = `${py}%`;
+          el.style.background = r.color;
+          el.textContent = r.code;
+          el.title = `${r.name} (Tile ${r.tile})`;
+          el.addEventListener('click', () => {
+            if (state.phase === 'player' && !state.busy && !r.movedThisTurn) {
+              state.selectedRunnerId = r.id;
+              render();
+            }
+          });
+          piecesLayerEl.appendChild(el);
+        } else {
+          const s = entry.obj;
+          el.className = 'pawn stalker';
+          el.style.left = `${px}%`;
+          el.style.top = `${py}%`;
+          el.innerHTML = `<span>${s.code}</span>`;
+          el.title = `${s.name} (Tile ${s.tile}, speed ${s.speed})`;
+          piecesLayerEl.appendChild(el);
+
+          const intent = intents.find(x => x.stalker.id === s.id);
+          if (intent && intent.targetRunner) {
+            const badge = document.createElement('div');
+            badge.className = 'stalker-intent-badge';
+            badge.style.left = `${px}%`;
+            badge.style.top = `${py}%`;
+            badge.textContent = intent.willStrike ? `HIT ${intent.targetRunner.code}!` : `→${intent.targetRunner.code} (${intent.nextTile})`;
+            piecesLayerEl.appendChild(badge);
+          }
+        }
+      });
+    }
+
+    if (preview) {
+      const dest = tileCenterPct(preview.final);
+      const pin = document.createElement('div');
+      pin.className = 'preview-pin';
+      pin.style.left = `${dest.x}%`;
+      pin.style.top = `${dest.y}%`;
+      pin.textContent = preview.kind === 'escape' ? '★' : preview.kind === 'ladder' ? '▲' : preview.kind === 'snake' ? '▼' : '●';
+      piecesLayerEl.appendChild(pin);
+    }
+
+    // Sidebar stats
+    statEscapedEl.textContent = `${escapedCount} / 2`;
+    statFocusEl.textContent = state.focus;
+    statTurnEl.textContent = state.turn;
+    tideRowTextEl.textContent = state.tideRow;
+    tideCountTextEl.textContent = state.tideRow >= 10 ? 'Flooded' : `Floods in ${state.turnsUntilTide}`;
+    tideBarFillEl.style.width = `${((cfg.tideInterval - state.turnsUntilTide) / cfg.tideInterval) * 100}%`;
+
+    phaseBadgeEl.textContent = state.phase === 'swarm' ? 'SWARM TURN' : state.phase === 'over' ? 'GAME OVER' : 'YOUR TURN';
+    phaseBadgeEl.className = 'phase-badge' + (state.phase === 'swarm' ? ' swarm' : '');
+
+    // Runners list
+    runnersListEl.innerHTML = '';
+    for (const r of state.runners) {
+      const row = document.createElement('div');
+      const canSelect = state.phase === 'player' && r.status === 'active' && !r.movedThisTurn;
+      row.className = 'runner-row'
+        + (state.selectedRunnerId === r.id && canSelect ? ' selected' : '')
+        + (!canSelect ? ' disabled' : '');
+      const statusText = r.status === 'escaped' ? 'ESCAPED' : r.status === 'dead' ? 'LOST' : r.movedThisTurn ? 'DONE' : `Tile ${r.tile}`;
+      const statusCls = r.status === 'escaped' ? 'escaped' : r.status === 'dead' ? 'dead' : r.movedThisTurn ? 'moved' : '';
+      row.innerHTML = `
+        <div class="runner-left">
+          <div class="runner-dot" style="background:${r.color}">${r.code}</div>
+          <div class="runner-meta">
+            <span class="runner-name">${r.name}</span>
+            <span class="runner-sub">${r.status === 'active' ? `Row ${tileRowNum(r.tile)}` : r.status === 'escaped' ? 'Cleared Tile 100' : 'Claimed by Tide'}</span>
+          </div>
+        </div>
+        <span class="runner-status ${statusCls}">${statusText}</span>`;
+      row.addEventListener('click', () => {
+        if (canSelect && !state.busy) {
+          state.selectedRunnerId = r.id;
+          render();
+        }
+      });
+      runnersListEl.appendChild(row);
+    }
+
+    // Dice pool
+    dicePoolEl.innerHTML = '';
+    state.dice.forEach((d, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'die-btn' + (state.selectedDieIdx === idx && !d.used ? ' selected' : '');
+      btn.disabled = d.used || state.phase !== 'player' || state.busy;
+      btn.innerHTML = `${d.value}${d.mod !== 0 ? `<span class="die-mod">${d.mod > 0 ? '+' : ''}${d.mod}</span>` : ''}`;
+      btn.addEventListener('click', () => {
+        if (d.used || state.phase !== 'player' || state.busy) return;
+        state.selectedDieIdx = idx;
+        render();
+      });
+      btn.addEventListener('dblclick', () => {
+        if (d.used || state.phase !== 'player' || state.busy) return;
+        state.selectedDieIdx = idx;
+        executeMove();
+      });
+      dicePoolEl.appendChild(btn);
+    });
+
+    // Tactic buttons
+    nudgeDownBtn.disabled = !(state.phase === 'player' && !state.busy && state.focus >= 1 && die && !die.used && die.value > 1);
+    nudgeUpBtn.disabled = !(state.phase === 'player' && !state.busy && state.focus >= 1 && die && !die.used && die.value < 6);
+    baitBtn.disabled = !(state.phase === 'player' && !state.busy && state.focus >= 2 && runner && runner.status === 'active');
+
+    // Preview hint
+    if (state.phase === 'swarm') {
+      previewHintEl.innerHTML = '<span class="bad">The Swarm is hunting…</span>';
+    } else if (preview) {
+      let msg = `<span class="safe">${runner.name}</span> rolls <strong>${preview.rolled}</strong>: ${preview.from} → <strong>${preview.land}</strong>`;
+      if (preview.kind === 'escape') msg += ` <span class="good">★ ESCAPE! (+2 Focus)</span>`;
+      else if (preview.kind === 'ladder') msg += ` <span class="good">▲ Ladder to ${preview.final}!</span>`;
+      else if (preview.kind === 'snake') msg += ` <span class="bad">▼ Snake to ${preview.final}!</span>`;
+      else msg += ` (+${preview.focusGain} Focus${preview.focusGain === 2 ? ' ◆' : ''})`;
+      if (preview.stalkerThreat) msg += ` <span class="bad">⚠ Stalker in range!</span>`;
+      previewHintEl.innerHTML = msg;
+    } else {
+      previewHintEl.textContent = state.phase === 'over' ? 'Match complete. Play again or switch difficulty!' : 'Select an active Runner and an unused die.';
+    }
+
+    moveBtnEl.disabled = !(state.phase === 'player' && !state.busy && preview);
+
+    // Log
+    logListEl.innerHTML = state.logs.map(l => `<div class="log-item ${l.cls}">${l.text}</div>`).join('');
+  }
+
+  // === EVENTS ===
+  moveBtnEl.addEventListener('click', executeMove);
+  nudgeDownBtn.addEventListener('click', () => nudgeDie(-1));
+  nudgeUpBtn.addEventListener('click', () => nudgeDie(1));
+  baitBtn.addEventListener('click', useBaitWhistle);
+
+  document.getElementById('restartBtn').addEventListener('click', newGame);
+  document.getElementById('playAgainBtn').addEventListener('click', newGame);
+
+  document.getElementById('muteBtn').addEventListener('click', (e) => {
+    muted = !muted;
+    e.target.textContent = `Sound: ${muted ? 'Off' : 'On'}`;
+  });
+
+  document.getElementById('helpBtn').addEventListener('click', () => {
+    document.getElementById('helpModal').classList.add('open');
+  });
+  document.getElementById('closeHelpBtn').addEventListener('click', () => {
+    document.getElementById('helpModal').classList.remove('open');
+  });
+
+  document.getElementById('diffGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-diff]');
+    if (!btn) return;
+    difficulty = btn.dataset.diff;
+    document.querySelectorAll('#diffGroup button').forEach(b => b.classList.toggle('active', b === btn));
+    newGame();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('helpModal').classList.contains('open')) {
+      if (e.key === 'Escape' || e.key === 'Enter') document.getElementById('helpModal').classList.remove('open');
+      return;
+    }
+    if (e.key === 'r' || e.key === 'R') { newGame(); return; }
+    if (!state || state.phase !== 'player' || state.busy) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') {
+      const idx = Number(e.key) - 1;
+      const r = state.runners[idx];
+      if (r && r.status === 'active' && !r.movedThisTurn) {
+        state.selectedRunnerId = idx;
+        render();
+      }
+    } else if (e.key === 'ArrowUp' || e.key === '+') {
+      e.preventDefault();
+      nudgeDie(1);
+    } else if (e.key === 'ArrowDown' || e.key === '-') {
+      e.preventDefault();
+      nudgeDie(-1);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      executeMove();
+    }
+  });
+
+  initBoardDOM();
+  newGame();
+})();
+</script>
+</body>
+</html>
