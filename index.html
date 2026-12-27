@@ -6,26 +6,19 @@
 <title>Serpent Tide — Hunter vs. Runner</title>
 <style>
   :root {
-    --bg: #0c1312;
-    --panel: #131f1d;
-    --panel-2: #182724;
-    --border: #283f3a;
-    --tile-a: #1b2b28;
-    --tile-b: #223531;
-    --tile-num: #789990;
-    --text: #e8f1ee;
+    --bg: #080f0e;
+    --panel: #121e1c;
+    --panel-2: #182825;
+    --border: #2a433d;
+    --tile-a: #1d2f2b;
+    --tile-b: #263c37;
+    --tile-num: #82a69c;
+    --text: #ecf5f2;
     --muted: #8ea9a1;
-    --gold: #e7b854;
-    --gold-soft: rgba(231, 184, 84, 0.22);
+    --gold: #f0c259;
     --venom: #5fe277;
-    --venom-dark: rgba(20, 74, 34, 0.82);
     --danger: #f05a5b;
-    --danger-soft: rgba(240, 90, 91, 0.24);
-    --runner-a: #4fd1e8;
-    --runner-b: #f4be5e;
-    --runner-c: #f5829a;
-    --stalker: #f05252;
-    --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+    --shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
   }
 
   * {
@@ -38,13 +31,15 @@
   body {
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     background:
-      radial-gradient(circle at 18% 12%, rgba(44, 96, 80, 0.26), transparent 44%),
-      radial-gradient(circle at 86% 88%, rgba(120, 34, 38, 0.2), transparent 46%),
+      radial-gradient(ellipse at 22% 8%, rgba(56, 122, 98, 0.3), transparent 48%),
+      radial-gradient(ellipse at 85% 92%, rgba(140, 34, 40, 0.24), transparent 50%),
+      radial-gradient(circle at 50% 45%, rgba(22, 42, 38, 0.6), transparent 65%),
       var(--bg);
     color: var(--text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
   }
 
   header {
@@ -52,13 +47,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 20px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(12, 19, 18, 0.88);
-    backdrop-filter: blur(8px);
+    padding: 11px 20px;
+    border-bottom: 1px solid rgba(56, 88, 80, 0.55);
+    background: linear-gradient(180deg, rgba(16, 27, 25, 0.94), rgba(10, 17, 16, 0.88));
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 40;
   }
 
   .brand {
@@ -68,20 +64,22 @@
   }
 
   .brand h1 {
-    font-size: 1.15rem;
-    letter-spacing: 0.04em;
+    font-size: 1.18rem;
+    letter-spacing: 0.05em;
     font-weight: 800;
     color: var(--text);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
   }
 
   .brand h1 span {
     color: var(--venom);
+    text-shadow: 0 0 14px rgba(95, 226, 119, 0.42);
   }
 
   .brand .tag {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--muted);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
   }
 
@@ -89,14 +87,16 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .pill-group {
     display: inline-flex;
-    background: var(--panel);
+    background: #0d1615;
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 2px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   .pill-group button {
@@ -104,7 +104,7 @@
     border: none;
     color: var(--muted);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
@@ -112,49 +112,93 @@
   }
 
   .pill-group button.active {
-    background: #27443d;
+    background: linear-gradient(180deg, #355d53, #233f38);
     color: var(--text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
   .icon-btn {
-    background: var(--panel);
-    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #1f332f, #14221f);
+    border: 1px solid #35544d;
     color: var(--text);
     border-radius: 8px;
     padding: 6px 10px;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.76rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    box-shadow: 0 3px 0 #0a1211, 0 5px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s;
   }
 
   .icon-btn:hover {
-    background: var(--panel-2);
-    border-color: #3d6159;
+    border-color: #548377;
+  }
+
+  .icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0a1211, 0 2px 6px rgba(0, 0, 0, 0.4);
   }
 
   main {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(320px, 1fr) 340px;
-    gap: 18px;
-    max-width: 1180px;
+    grid-template-columns: minmax(320px, 1fr) 348px;
+    gap: 22px;
+    max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 16px 20px 24px;
+    padding: 18px 22px 28px;
     align-items: start;
+  }
+
+  /* === 3D TABLETOP STAGE === */
+  .board-stage {
+    position: relative;
+    perspective: 1400px;
+    padding: 8px 6px 26px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .board-slab {
+    position: relative;
+    width: 100%;
+    max-width: 710px;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    padding: 12px;
+    background: linear-gradient(155deg, #3e5b52 0%, #243833 38%, #162421 100%);
+    border: 1px solid rgba(154, 210, 192, 0.28);
+    box-shadow:
+      0 14px 0 #0f1a18,
+      0 18px 0 #091110,
+      0 34px 70px rgba(0, 0, 0, 0.8),
+      inset 0 2px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.55);
+    transform: rotateX(15deg) translateZ(0);
+    transform-origin: 50% 45%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    transform-style: preserve-3d;
+  }
+
+  .board-stage.flat .board-slab {
+    transform: rotateX(0deg) translateZ(0);
+    box-shadow:
+      0 8px 0 #0f1a18,
+      0 22px 54px rgba(0, 0, 0, 0.65),
+      inset 0 2px 1px rgba(255, 255, 255, 0.2);
   }
 
   .board-shell {
     position: relative;
     width: 100%;
-    max-width: 720px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
-    border-radius: 16px;
-    background: #101a18;
-    border: 2px solid #2e4b44;
-    box-shadow: var(--shadow);
+    height: 100%;
+    border-radius: 12px;
+    background: #0d1615;
+    border: 2px solid #0e1917;
+    box-shadow:
+      inset 0 4px 12px rgba(0, 0, 0, 0.72),
+      0 1px 0 rgba(255, 255, 255, 0.08);
     overflow: hidden;
   }
 
@@ -164,29 +208,47 @@
     grid-template-rows: repeat(10, 1fr);
     width: 100%;
     height: 100%;
+    gap: 1.5px;
+    padding: 1.5px;
+    background: #0d1614;
   }
 
   .tile {
     position: relative;
-    border: 1px solid rgba(40, 63, 58, 0.38);
+    border-radius: 4px;
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
     padding: 3px 4px;
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--tile-num);
-    transition: background 0.25s ease, box-shadow 0.2s ease;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);
+    transition: background 0.25s ease, box-shadow 0.2s ease, transform 0.15s ease;
     cursor: default;
   }
 
-  .tile.alt-a { background: var(--tile-a); }
-  .tile.alt-b { background: var(--tile-b); }
+  .tile.alt-a {
+    background: linear-gradient(155deg, #273e39 0%, #192926 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.09),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.42);
+  }
+
+  .tile.alt-b {
+    background: linear-gradient(155deg, #314c45 0%, #20332f 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.42);
+  }
 
   .tile.goal {
-    background: linear-gradient(135deg, #3c5426, #5e4b19);
-    color: #fff3c4;
-    box-shadow: inset 0 0 18px rgba(231, 184, 84, 0.45);
+    background: linear-gradient(145deg, #74983a 0%, #9b7722 52%, #594412 100%);
+    color: #fff6cf;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 244, 196, 0.55),
+      inset 0 -3px 0 rgba(48, 32, 8, 0.7),
+      inset 0 0 20px rgba(255, 214, 92, 0.45);
   }
 
   .tile.goal::after {
@@ -194,10 +256,15 @@
     position: absolute;
     bottom: 4px;
     right: 4px;
-    font-size: 0.56rem;
+    font-size: 0.55rem;
     letter-spacing: 0.08em;
-    color: #ffe399;
-    font-weight: 800;
+    color: #fff0b3;
+    font-weight: 900;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+
+  .tile.start {
+    background: linear-gradient(145deg, #2a4d49 0%, #1c3532 100%);
   }
 
   .tile.start::after {
@@ -205,52 +272,69 @@
     position: absolute;
     bottom: 3px;
     right: 3px;
-    font-size: 0.48rem;
-    letter-spacing: 0.05em;
-    color: rgba(180, 220, 208, 0.65);
+    font-size: 0.46rem;
+    letter-spacing: 0.06em;
+    color: rgba(190, 232, 220, 0.72);
   }
 
   .tile.focus-tile::before {
-    content: "◆";
+    content: "";
     position: absolute;
-    bottom: 4px;
+    bottom: 5px;
     right: 5px;
-    font-size: 0.62rem;
-    color: var(--gold);
-    text-shadow: 0 0 8px rgba(231, 184, 84, 0.65);
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #fff1a8 0%, #f0b840 48%, #a66f14 100%);
+    border-radius: 2px;
+    box-shadow:
+      0 2px 5px rgba(0, 0, 0, 0.65),
+      0 0 10px rgba(240, 194, 89, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .tile.flood-warn {
-    box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.65);
-    animation: warnPulse 1.6s ease-in-out infinite;
+    box-shadow:
+      inset 0 0 0 2px rgba(95, 226, 119, 0.72),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+    animation: warnPulse 1.5s ease-in-out infinite;
   }
 
   @keyframes warnPulse {
-    0%, 100% { box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.35), inset 0 0 16px rgba(95, 226, 119, 0.08); }
-    50% { box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.85), inset 0 0 22px rgba(95, 226, 119, 0.25); }
+    0%, 100% { box-shadow: inset 0 0 0 2px rgba(95, 226, 119, 0.3), inset 0 0 16px rgba(95, 226, 119, 0.1); }
+    50% { box-shadow: inset 0 0 0 2.5px rgba(125, 255, 148, 0.92), inset 0 0 22px rgba(95, 226, 119, 0.32); }
   }
 
   .tile.flooded {
-    background: linear-gradient(180deg, rgba(24, 92, 42, 0.9), rgba(14, 58, 28, 0.95)) !important;
-    border-color: rgba(95, 226, 119, 0.25);
-    color: rgba(130, 224, 150, 0.45);
+    background: linear-gradient(180deg, #1b6931 0%, #0f3f1d 100%) !important;
+    color: rgba(162, 240, 178, 0.42);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55) !important;
   }
 
   .tile.preview-target {
     cursor: pointer;
-    box-shadow: inset 0 0 0 2.5px #4fd1e8, inset 0 0 20px rgba(79, 209, 232, 0.35);
+    box-shadow:
+      inset 0 0 0 2.5px #5ee0f5,
+      inset 0 0 24px rgba(79, 209, 232, 0.42),
+      0 0 14px rgba(79, 209, 232, 0.35);
     z-index: 4;
   }
 
   .tile.preview-ladder {
     cursor: pointer;
-    box-shadow: inset 0 0 0 2.5px var(--gold), inset 0 0 22px rgba(231, 184, 84, 0.42);
+    box-shadow:
+      inset 0 0 0 2.5px var(--gold),
+      inset 0 0 24px rgba(240, 194, 89, 0.48),
+      0 0 14px rgba(240, 194, 89, 0.38);
     z-index: 4;
   }
 
   .tile.preview-snake {
     cursor: pointer;
-    box-shadow: inset 0 0 0 2.5px var(--danger), inset 0 0 22px rgba(240, 90, 91, 0.42);
+    box-shadow:
+      inset 0 0 0 2.5px var(--danger),
+      inset 0 0 24px rgba(240, 90, 91, 0.48),
+      0 0 14px rgba(240, 90, 91, 0.38);
     z-index: 4;
   }
 
@@ -263,20 +347,76 @@
     z-index: 6;
   }
 
+  /* Glossy tabletop light sheen */
+  .board-gloss {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(128deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 48%),
+      radial-gradient(circle at 80% 85%, rgba(0, 0, 0, 0.25), transparent 55%);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* === 3D RISING VENOM TIDE === */
   .tide-overlay {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
     height: 0%;
-    background: linear-gradient(180deg, rgba(95, 226, 119, 0.3) 0%, rgba(22, 92, 42, 0.62) 22%, rgba(9, 44, 22, 0.78) 100%);
-    border-top: 2px solid rgba(118, 245, 140, 0.85);
-    box-shadow: 0 -8px 26px rgba(95, 226, 119, 0.35);
+    background:
+      radial-gradient(circle at 20% 45%, rgba(145, 255, 160, 0.25), transparent 22%),
+      radial-gradient(circle at 62% 72%, rgba(120, 255, 145, 0.18), transparent 26%),
+      linear-gradient(180deg, rgba(112, 245, 134, 0.48) 0%, rgba(30, 128, 54, 0.68) 18%, rgba(8, 50, 22, 0.85) 100%);
+    box-shadow:
+      0 -10px 30px rgba(95, 226, 119, 0.42),
+      inset 0 4px 12px rgba(190, 255, 200, 0.45);
     pointer-events: none;
     z-index: 8;
-    transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: height 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: visible;
   }
 
+  .tide-wave {
+    position: absolute;
+    top: -12px;
+    left: -25%;
+    width: 150%;
+    height: 18px;
+    background: repeating-radial-gradient(circle at 50% 100%, rgba(162, 255, 178, 0.72) 0 10px, transparent 10px 20px);
+    opacity: 0.75;
+    filter: blur(0.4px);
+    animation: waveDrift 5.5s linear infinite;
+    display: none;
+  }
+
+  .tide-overlay.active .tide-wave {
+    display: block;
+  }
+
+  @keyframes waveDrift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(40px); }
+  }
+
+  .tide-bubble {
+    position: absolute;
+    bottom: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 32%, rgba(230, 255, 232, 0.9), rgba(95, 226, 119, 0.35) 60%, transparent 72%);
+    box-shadow: 0 0 6px rgba(110, 255, 140, 0.6);
+    animation: bubbleRise 3.2s ease-in infinite;
+    opacity: 0;
+  }
+
+  @keyframes bubbleRise {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 0.85; }
+    100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
+  }
+
+  /* === 3D SCULPTED PAWNS === */
   .pieces-layer {
     position: absolute;
     inset: 0;
@@ -286,113 +426,175 @@
 
   .pawn {
     position: absolute;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
-    font-size: 0.78rem;
-    color: #0b1413;
-    border: 2px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
-    transform: translate(-50%, -50%);
-    transition: left 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.08), top 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.08), transform 0.2s ease, opacity 0.25s ease;
+    font-weight: 900;
+    font-size: 0.8rem;
+    color: #091312;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    transform: translate(-50%, -62%);
+    transition: left 0.4s cubic-bezier(0.2, 0.92, 0.3, 1.1), top 0.4s cubic-bezier(0.2, 0.92, 0.3, 1.1), transform 0.2s ease, opacity 0.25s ease;
     pointer-events: auto;
     cursor: pointer;
     z-index: 15;
+    box-shadow:
+      0 5px 0 rgba(0, 0, 0, 0.48),
+      0 11px 16px rgba(0, 0, 0, 0.62),
+      inset 0 4px 7px rgba(255, 255, 255, 0.65),
+      inset 0 -5px 8px rgba(0, 0, 0, 0.38);
+  }
+
+  .pawn::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 11px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    transform: rotate(-22deg);
+    pointer-events: none;
+  }
+
+  .pawn:hover:not(.stalker):not(.runner-done) {
+    z-index: 26;
+  }
+
+  .pawn.pawn-shared {
+    width: 24px;
+    height: 24px;
+    font-size: 0.68rem;
+  }
+
+  .pawn.pawn-shared::before {
+    width: 8px;
+    height: 4px;
+    top: 2px;
+    left: 5px;
   }
 
   .pawn.runner-selected {
-    transform: translate(-50%, -50%) scale(1.22);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 0 22px rgba(79, 209, 232, 0.85), 0 8px 18px rgba(0, 0, 0, 0.6);
-    z-index: 19;
+    transform: translate(-50%, -62%) scale(1.18);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.55),
+      0 0 24px rgba(79, 209, 232, 0.9),
+      0 8px 0 rgba(0, 0, 0, 0.42),
+      0 16px 24px rgba(0, 0, 0, 0.68),
+      inset 0 4px 8px rgba(255, 255, 255, 0.72),
+      inset 0 -5px 8px rgba(0, 0, 0, 0.35);
+    z-index: 20;
+    animation: selectedFloat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes selectedFloat {
+    0%, 100% { transform: translate(-50%, -62%) scale(1.18); }
+    50% { transform: translate(-50%, -70%) scale(1.2); }
   }
 
   .pawn.runner-done {
     opacity: 0.52;
     filter: saturate(0.45);
+    pointer-events: none;
   }
 
   .pawn.stalker {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    transform: translate(-50%, -50%) rotate(45deg);
-    background: linear-gradient(135deg, #d9383b, #6f1519);
-    border: 2px solid #ffb3b3;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    transform: translate(-50%, -62%) rotate(45deg);
+    background: linear-gradient(135deg, #ff6c6c 0%, #c8282c 38%, #590d11 100%);
+    border: 2px solid #ffd1c7;
     color: #fff;
     cursor: default;
     z-index: 17;
-    box-shadow: 0 0 14px rgba(240, 82, 82, 0.45), 0 6px 14px rgba(0, 0, 0, 0.65);
+    box-shadow:
+      3px 4px 0 #3f080b,
+      6px 8px 18px rgba(0, 0, 0, 0.72),
+      0 0 18px rgba(240, 82, 82, 0.55),
+      inset 0 3px 6px rgba(255, 215, 210, 0.55),
+      inset 0 -4px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  .pawn.stalker::before {
+    top: 4px;
+    left: 5px;
+    width: 10px;
+    height: 5px;
+    background: rgba(255, 230, 225, 0.6);
   }
 
   .pawn.stalker span {
     transform: rotate(-45deg);
     font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 900;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   }
 
   .stalker-intent-badge {
     position: absolute;
-    transform: translate(-50%, -145%);
-    background: rgba(20, 8, 10, 0.92);
-    border: 1px solid rgba(240, 82, 82, 0.78);
-    color: #ffb8b8;
+    transform: translate(-50%, -185%);
+    background: linear-gradient(180deg, rgba(46, 12, 16, 0.96), rgba(18, 6, 8, 0.96));
+    border: 1px solid rgba(255, 118, 118, 0.82);
+    color: #ffd0cc;
     font-size: 0.56rem;
     font-weight: 800;
-    padding: 1px 5px;
+    padding: 2px 6px;
     border-radius: 999px;
     white-space: nowrap;
     pointer-events: none;
-    z-index: 20;
+    z-index: 22;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
   }
 
   .preview-pin {
     position: absolute;
-    transform: translate(-50%, -50%);
-    width: 24px;
-    height: 24px;
+    transform: translate(-50%, -58%);
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    border: 2px dashed #4fd1e8;
-    background: rgba(79, 209, 232, 0.2);
-    color: #eafcff;
-    font-size: 0.64rem;
-    font-weight: 800;
+    border: 2px dashed #6ae7fa;
+    background: radial-gradient(circle, rgba(79, 209, 232, 0.42), rgba(79, 209, 232, 0.14));
+    color: #effdff;
+    font-size: 0.68rem;
+    font-weight: 900;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
     z-index: 14;
+    box-shadow: 0 0 16px rgba(79, 209, 232, 0.55);
     animation: pinBob 1.1s ease-in-out infinite;
   }
 
   @keyframes pinBob {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, -58%) scale(1.1); }
+    0%, 100% { transform: translate(-50%, -58%) scale(1); }
+    50% { transform: translate(-50%, -72%) scale(1.12); }
   }
 
   .banner-toast {
     position: absolute;
-    top: 14px;
+    top: 22px;
     left: 50%;
     transform: translateX(-50%) translateY(-10px);
-    background: rgba(12, 20, 18, 0.94);
+    background: linear-gradient(180deg, rgba(22, 36, 33, 0.96), rgba(10, 18, 16, 0.96));
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 7px 14px;
+    padding: 7px 16px;
     border-radius: 999px;
     font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-weight: 800;
+    letter-spacing: 0.03em;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.22s ease, transform 0.22s ease;
-    z-index: 28;
+    z-index: 32;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
   }
 
   .banner-toast.show {
@@ -400,11 +602,11 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  .banner-toast.danger { border-color: var(--danger); color: #ffd1d1; }
+  .banner-toast.danger { border-color: var(--danger); color: #ffd4d4; }
   .banner-toast.good { border-color: var(--gold); color: #fff1c2; }
   .banner-toast.tide { border-color: var(--venom); color: #d3ffdb; }
 
-  /* Sidebar HUD */
+  /* === 3D SIDEBAR CARDS === */
   .sidebar {
     display: flex;
     flex-direction: column;
@@ -412,22 +614,25 @@
   }
 
   .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: linear-gradient(165deg, #172724 0%, #101b19 100%);
+    border: 1px solid #2e4b44;
+    border-radius: 15px;
     padding: 13px 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    box-shadow:
+      0 5px 0 #0a1210,
+      0 14px 30px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
   }
 
   .card-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.09em;
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 10px;
   }
 
@@ -438,30 +643,31 @@
   }
 
   .stat-box {
-    background: var(--panel-2);
-    border: 1px solid rgba(40, 63, 58, 0.7);
+    background: linear-gradient(180deg, #0f1a18, #142220);
+    border: 1px solid rgba(50, 80, 72, 0.65);
     border-radius: 10px;
     padding: 8px 6px;
     text-align: center;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
   }
 
   .stat-box .val {
-    font-size: 1.15rem;
-    font-weight: 800;
+    font-size: 1.18rem;
+    font-weight: 900;
     line-height: 1.1;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   }
 
   .stat-box .lbl {
-    font-size: 0.63rem;
+    font-size: 0.61rem;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-top: 3px;
+    font-weight: 700;
   }
 
-  .tide-bar-wrap {
-    margin-top: 10px;
-  }
+  .tide-bar-wrap { margin-top: 10px; }
 
   .tide-bar-meta {
     display: flex;
@@ -473,34 +679,36 @@
   }
 
   .tide-bar {
-    height: 8px;
-    background: #0d1614;
+    height: 10px;
+    background: #0a1210;
     border-radius: 999px;
     overflow: hidden;
     border: 1px solid #26423a;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
   }
 
   .tide-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #279e49, #69f084);
+    background: linear-gradient(90deg, #1e9440, #6ef289 75%, #b5ffc4);
+    box-shadow: 0 0 10px rgba(95, 226, 119, 0.55);
     transition: width 0.35s ease;
   }
 
   .phase-badge {
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     padding: 2px 8px;
     border-radius: 999px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
     background: rgba(79, 209, 232, 0.16);
-    color: #8ce7f7;
-    border: 1px solid rgba(79, 209, 232, 0.38);
+    color: #93ebfa;
+    border: 1px solid rgba(79, 209, 232, 0.42);
   }
 
   .phase-badge.swarm {
-    background: rgba(240, 82, 82, 0.18);
-    color: #ffb1b1;
-    border-color: rgba(240, 82, 82, 0.48);
+    background: rgba(240, 82, 82, 0.2);
+    color: #ffb4b4;
+    border-color: rgba(240, 82, 82, 0.55);
   }
 
   .runners-list {
@@ -513,23 +721,24 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--panel-2);
+    background: linear-gradient(180deg, #1c2e2a, #152421);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px 10px;
     cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
   }
 
   .runner-row:hover:not(.disabled) {
-    border-color: #4c7b71;
-    background: #1d312d;
+    border-color: #54887c;
+    transform: translateY(-1px);
   }
 
   .runner-row.selected {
-    border-color: #4fd1e8;
-    background: rgba(79, 209, 232, 0.1);
-    box-shadow: 0 0 0 1px rgba(79, 209, 232, 0.35);
+    border-color: #59ddf2;
+    background: linear-gradient(180deg, #1d3c42, #152a2f);
+    box-shadow: 0 0 0 1px rgba(79, 209, 232, 0.4), 0 0 14px rgba(79, 209, 232, 0.18);
   }
 
   .runner-row.disabled {
@@ -544,170 +753,196 @@
   }
 
   .runner-dot {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 900;
     color: #0b1413;
-    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.42), inset 0 3px 5px rgba(255, 255, 255, 0.55);
   }
 
-  .runner-meta {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .runner-name {
-    font-size: 0.82rem;
-    font-weight: 700;
-  }
-
-  .runner-sub {
-    font-size: 0.68rem;
-    color: var(--muted);
-  }
+  .runner-meta { display: flex; flex-direction: column; }
+  .runner-name { font-size: 0.82rem; font-weight: 700; }
+  .runner-sub { font-size: 0.67rem; color: var(--muted); }
 
   .runner-status {
-    font-size: 0.68rem;
-    font-weight: 700;
+    font-size: 0.66rem;
+    font-weight: 800;
     padding: 2px 7px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.06);
     color: #c8dad4;
   }
 
-  .runner-status.escaped { color: #ffe799; background: rgba(231, 184, 84, 0.18); }
-  .runner-status.dead { color: #ff9c9c; background: rgba(240, 82, 82, 0.16); }
+  .runner-status.escaped { color: #ffe799; background: rgba(240, 194, 89, 0.2); }
+  .runner-status.dead { color: #ff9c9c; background: rgba(240, 82, 82, 0.18); }
   .runner-status.moved { color: #8ea9a1; }
 
+  /* === 3D TACTILE DICE === */
   .dice-pool {
     display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 9px;
+    margin-bottom: 12px;
   }
 
   .die-btn {
     flex: 1;
-    aspect-ratio: 1 / 0.82;
-    max-height: 58px;
-    border-radius: 11px;
-    background: linear-gradient(160deg, #243b36, #192926);
-    border: 2px solid #3c5f57;
-    color: var(--text);
-    font-size: 1.45rem;
-    font-weight: 800;
+    aspect-ratio: 1 / 0.86;
+    max-height: 60px;
+    border-radius: 12px;
+    background: linear-gradient(155deg, #32504a 0%, #1d312d 60%, #142420 100%);
+    border: 1.5px solid #4c786d;
+    color: #f4faf8;
+    font-size: 1.52rem;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s, opacity 0.2s;
+    box-shadow:
+      0 5px 0 #0c1715,
+      0 9px 16px rgba(0, 0, 0, 0.5),
+      inset 0 2px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s, opacity 0.2s;
     position: relative;
   }
 
   .die-btn:hover:not(:disabled) {
     border-color: var(--gold);
     transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 #0c1715,
+      0 12px 20px rgba(0, 0, 0, 0.55),
+      inset 0 2px 0 rgba(255, 255, 255, 0.28);
   }
 
   .die-btn.selected {
-    border-color: #4fd1e8;
-    background: linear-gradient(160deg, #224a52, #173036);
-    box-shadow: 0 0 16px rgba(79, 209, 232, 0.38);
+    border-color: #6ce9fc;
+    background: linear-gradient(155deg, #2d6670 0%, #1b4149 62%, #132d33 100%);
+    box-shadow:
+      0 5px 0 #0b2025,
+      0 0 20px rgba(79, 209, 232, 0.45),
+      0 9px 18px rgba(0, 0, 0, 0.5),
+      inset 0 2px 0 rgba(200, 248, 255, 0.45);
     transform: translateY(-2px);
+  }
+
+  .die-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0c1715, 0 4px 10px rgba(0, 0, 0, 0.5);
   }
 
   .die-btn:disabled {
     opacity: 0.24;
     cursor: default;
-    transform: none;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0c1715;
   }
 
   .die-mod {
     position: absolute;
     top: 3px;
-    right: 5px;
-    font-size: 0.56rem;
+    right: 6px;
+    font-size: 0.58rem;
     color: var(--gold);
-    font-weight: 800;
+    font-weight: 900;
   }
 
   .action-row {
     display: grid;
     grid-template-columns: 1fr 1fr 1.35fr;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 7px;
+    margin-bottom: 10px;
   }
 
   .tactic-btn {
-    background: var(--panel-2);
-    border: 1px solid #36564f;
+    background: linear-gradient(180deg, #233a35, #172724);
+    border: 1px solid #3f635b;
     color: var(--text);
     border-radius: 9px;
     padding: 7px 6px;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1px;
-    transition: background 0.15s, border-color 0.15s;
+    box-shadow: 0 3px 0 #0b1412, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.08s, box-shadow 0.08s, border-color 0.15s;
   }
 
   .tactic-btn .cost {
-    font-size: 0.6rem;
+    font-size: 0.59rem;
     color: var(--gold);
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .tactic-btn:hover:not(:disabled) {
-    background: #233a35;
     border-color: var(--gold);
   }
 
+  .tactic-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0b1412;
+  }
+
   .tactic-btn:disabled {
-    opacity: 0.36;
+    opacity: 0.34;
     cursor: default;
+    box-shadow: none;
   }
 
   .preview-hint {
     font-size: 0.74rem;
     color: #c2dad2;
-    background: rgba(12, 20, 18, 0.7);
-    border: 1px solid rgba(40, 63, 58, 0.7);
+    background: rgba(9, 16, 14, 0.78);
+    border: 1px solid rgba(40, 63, 58, 0.75);
     border-radius: 9px;
-    padding: 7px 9px;
-    margin-bottom: 9px;
-    min-height: 36px;
-    line-height: 1.35;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    min-height: 38px;
+    line-height: 1.38;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
   }
 
-  .preview-hint .good { color: var(--gold); font-weight: 700; }
-  .preview-hint .bad { color: #ff8e8e; font-weight: 700; }
-  .preview-hint .safe { color: #84e8f7; font-weight: 700; }
+  .preview-hint .good { color: var(--gold); font-weight: 800; }
+  .preview-hint .bad { color: #ff8f8f; font-weight: 800; }
+  .preview-hint .safe { color: #84e8f7; font-weight: 800; }
 
   .primary-btn {
     width: 100%;
     padding: 11px 14px;
     border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #2fb59a, #1d8a78);
-    color: #071916;
-    font-size: 0.88rem;
-    font-weight: 800;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #43d3b6 0%, #249e88 100%);
+    color: #051814;
+    font-size: 0.89rem;
+    font-weight: 900;
     letter-spacing: 0.03em;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(47, 181, 154, 0.28);
-    transition: transform 0.12s, filter 0.15s, opacity 0.2s;
+    box-shadow:
+      0 5px 0 #13594d,
+      0 10px 20px rgba(47, 181, 154, 0.28),
+      inset 0 2px 0 rgba(210, 255, 245, 0.5);
+    transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s, opacity 0.2s;
   }
 
   .primary-btn:hover:not(:disabled) {
-    filter: brightness(1.08);
+    filter: brightness(1.06);
     transform: translateY(-1px);
+  }
+
+  .primary-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #13594d, 0 4px 10px rgba(0, 0, 0, 0.45);
   }
 
   .primary-btn:disabled {
@@ -746,25 +981,15 @@
     margin-top: 2px;
   }
 
-  .legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-  .swatch {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    display: inline-block;
-  }
-
-  /* Modal / Overlay */
+  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(6, 11, 10, 0.78);
-    backdrop-filter: blur(5px);
+    background: rgba(5, 10, 9, 0.8);
+    backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -772,78 +997,29 @@
     padding: 16px;
   }
 
-  .modal-backdrop.open {
-    display: flex;
-  }
+  .modal-backdrop.open { display: flex; }
 
   .modal {
-    background: var(--panel);
-    border: 1px solid #3c5d56;
-    border-radius: 16px;
+    background: linear-gradient(165deg, #192b27, #101b19);
+    border: 1px solid #446b62;
+    border-radius: 18px;
     max-width: 440px;
     width: 100%;
     padding: 22px 22px 18px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 10px 0 #09110f, 0 28px 65px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
-  .modal h2 {
-    font-size: 1.3rem;
-    margin-bottom: 8px;
-    color: var(--text);
-  }
+  .modal h2 { font-size: 1.3rem; margin-bottom: 8px; color: var(--text); }
+  .modal p, .modal li { font-size: 0.84rem; color: #b7cfc7; line-height: 1.48; }
+  .modal ul { margin: 10px 0 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .modal .end-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 16px; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
 
-  .modal p, .modal li {
-    font-size: 0.84rem;
-    color: #b7cfc7;
-    line-height: 1.48;
-  }
-
-  .modal ul {
-    margin: 10px 0 14px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .modal .end-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 14px 0 16px;
-  }
-
-  .modal-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .secondary-btn {
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .secondary-btn:hover { background: #213632; }
-
-  @media (max-width: 900px) {
-    main {
-      grid-template-columns: 1fr;
-      padding: 12px;
-    }
-    .board-shell {
-      max-width: 560px;
-    }
-    .sidebar {
-      max-width: 560px;
-      width: 100%;
-      margin: 0 auto;
-    }
+  @media (max-width: 920px) {
+    main { grid-template-columns: 1fr; padding: 12px; }
+    .board-stage { padding: 4px 2px 18px; }
+    .board-slab { max-width: 560px; transform: rotateX(9deg); }
+    .sidebar { max-width: 560px; width: 100%; margin: 0 auto; }
   }
 </style>
 </head>
@@ -851,7 +1027,7 @@
   <header>
     <div class="brand">
       <h1>SERPENT <span>TIDE</span></h1>
-      <span class="tag">1 vs. The Swarm · Prototype</span>
+      <span class="tag">1 vs. The Swarm · 3D Tabletop</span>
     </div>
     <div class="header-controls">
       <div class="pill-group" id="diffGroup" title="Difficulty">
@@ -859,19 +1035,32 @@
         <button data-diff="hunter" class="active">Hunter</button>
         <button data-diff="swarm">Swarm</button>
       </div>
-      <button class="icon-btn" id="muteBtn" title="Toggle Sound">Sound: On</button>
+      <button class="icon-btn" id="viewBtn" title="Toggle 3D Tilt">View: 3D</button>
+      <button class="icon-btn" id="musicBtn" title="Toggle Background Music">Music: On</button>
+      <button class="icon-btn" id="muteBtn" title="Toggle Sound Effects">SFX: On</button>
       <button class="icon-btn" id="helpBtn" title="How to Play">?</button>
       <button class="icon-btn" id="restartBtn" title="Restart (R)">Restart</button>
     </div>
   </header>
 
   <main>
-    <section class="board-shell" id="boardShell">
-      <div class="board-grid" id="boardGrid"></div>
-      <svg class="board-svg" id="boardSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
-      <div class="tide-overlay" id="tideOverlay"></div>
-      <div class="pieces-layer" id="piecesLayer"></div>
-      <div class="banner-toast" id="bannerToast"></div>
+    <section class="board-stage" id="boardStage">
+      <div class="board-slab" id="boardSlab">
+        <div class="board-shell" id="boardShell">
+          <div class="board-grid" id="boardGrid"></div>
+          <svg class="board-svg" id="boardSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+          <div class="tide-overlay" id="tideOverlay">
+            <div class="tide-wave"></div>
+            <div class="tide-bubble" style="left:14%; width:9px; height:9px; animation-delay:0.2s;"></div>
+            <div class="tide-bubble" style="left:36%; width:7px; height:7px; animation-delay:1.1s;"></div>
+            <div class="tide-bubble" style="left:58%; width:11px; height:11px; animation-delay:0.7s;"></div>
+            <div class="tide-bubble" style="left:81%; width:8px; height:8px; animation-delay:1.9s;"></div>
+          </div>
+          <div class="board-gloss"></div>
+          <div class="pieces-layer" id="piecesLayer"></div>
+        </div>
+        <div class="banner-toast" id="bannerToast"></div>
+      </div>
     </section>
 
     <aside class="sidebar">
@@ -958,8 +1147,8 @@
       <ul>
         <li><strong>Escape at least 2 of 3</strong> Runners to win (3/3 is a Perfect Escape). Lose 2 and the Swarm wins.</li>
         <li><strong>Dice Drafting:</strong> Each turn you roll one die per active Runner. Assign each die to any unmoved Runner in any order.</li>
-        <li><strong>Focus (◆):</strong> Earn <strong>+1 Focus</strong> on safe tiles and <strong>+2</strong> on ◆ tiles. Spend Focus to nudge a die (<strong>±1</strong>) or blow the <strong>Bait Whistle</strong> (lures the nearest Stalker 2 tiles toward your selected Runner).</li>
-        <li><strong>Telegraphed Stalkers:</strong> Diamonds show which Runner each Stalker hunts and its next step range. If a Stalker catches a Runner, it <strong>hurls them back 7 tiles</strong>—into the Tide if flooded!</li>
+        <li><strong>Focus (◆):</strong> Earn <strong>+1 Focus</strong> on safe tiles and <strong>+2</strong> on ◆ gem tiles. Spend Focus to nudge a die (<strong>±1</strong>) or blow the <strong>Bait Whistle</strong> (lures the nearest Stalker 2 tiles toward your selected Runner).</li>
+        <li><strong>Telegraphed Stalkers:</strong> Diamonds show which Runner each Stalker hunts and its next step range. If a Stalker catches a Runner, it <strong>hurls them back 6–8 tiles</strong>—into the Tide if flooded!</li>
         <li><strong>Venom Tide:</strong> Rises 1 row every few turns (4/3/2 by difficulty). Any Runner on a flooded row is dissolved.</li>
         <li><strong>Controls:</strong> Click pawns/dice or use <code>1-3</code>, <code>↑/↓</code> (nudge), <code>Enter</code> (move), <code>R</code> (restart).</li>
       </ul>
@@ -995,7 +1184,7 @@
 
 <script>
 (() => {
-  // === BOARD DEFINITION (all 28 snake/ladder endpoints are unique) ===
+  // === BOARD DEFINITION ===
   const LADDERS = {
     4: 25,
     13: 46,
@@ -1025,9 +1214,9 @@
   };
 
   const RUNNER_META = [
-    { id: 0, code: 'A', name: 'Runner A', color: '#4fd1e8' },
-    { id: 1, code: 'B', name: 'Runner B', color: '#f4be5e' },
-    { id: 2, code: 'C', name: 'Runner C', color: '#f5829a' }
+    { id: 0, code: 'A', name: 'Runner A', bg: 'radial-gradient(circle at 32% 28%, #aef4ff, #4fd1e8 48%, #1d7f91 100%)' },
+    { id: 1, code: 'B', name: 'Runner B', bg: 'radial-gradient(circle at 32% 28%, #fff1b8, #f4be5e 48%, #a66c18 100%)' },
+    { id: 2, code: 'C', name: 'Runner C', bg: 'radial-gradient(circle at 32% 28%, #ffd1dc, #f5829a 48%, #a3324d 100%)' }
   ];
 
   const STALKER_META = [
@@ -1036,79 +1225,384 @@
     { id: 2, code: 'S3', name: 'Apex', start: 84 }
   ];
 
-  // === AUDIO (Web Audio API synth, zero external files) ===
+  // === LAYERED WEB AUDIO ENGINE (Compressor + Tabletop Reverb + Foley Noise) ===
   let audioCtx = null;
+  let masterGain = null;
+  let reverbNode = null;
+  let noiseBuffer = null;
   let muted = false;
+  let musicEnabled = true;
+  let musicGain = null;
+  let musicTimer = null;
+  let musicStep = 0;
 
-  function ensureAudio() {
-    if (muted) return null;
+  // Upbeat G-major / Mixolydian adventure groove (116 BPM, 8th-note steps)
+  const MUSIC_CHORDS = [
+    { root: 196.00, pad: [246.94, 293.66, 369.99], arp: [392.00, 493.88, 587.33, 739.99, 587.33, 493.88, 659.25, 493.88] }, // Gmaj7
+    { root: 164.81, pad: [196.00, 246.94, 293.66], arp: [329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 659.25, 493.88] }, // Em7
+    { root: 130.81, pad: [196.00, 246.94, 329.63], arp: [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 587.33, 392.00] }, // Cmaj7
+    { root: 146.83, pad: [220.00, 246.94, 293.66], arp: [293.66, 369.99, 440.00, 493.88, 587.33, 440.00, 493.88, 369.99] }  // D6
+  ];
+
+  function ensureAudioCtx() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+      if (!AC) return null;
+      audioCtx = new AC();
+
+      // Master compressor for warm, punchy mix
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.14;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.85;
+      comp.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      // Dedicated soft music bus
+      musicGain = audioCtx.createGain();
+      musicGain.gain.value = musicEnabled ? 0.52 : 0.0;
+      musicGain.connect(comp);
+
+      // Synthesized room reverb impulse (short warm tabletop ambience)
+      const irLen = Math.floor(audioCtx.sampleRate * 0.85);
+      const irBuf = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = irBuf.getChannelData(ch);
+        for (let i = 0; i < irLen; i++) {
+          const env = Math.pow(1 - i / irLen, 3.0);
+          d[i] = (Math.random() * 2 - 1) * env * 0.45;
+        }
+      }
+      reverbNode = audioCtx.createConvolver();
+      reverbNode.buffer = irBuf;
+      const wet = audioCtx.createGain();
+      wet.gain.value = 0.28;
+      reverbNode.connect(wet);
+      wet.connect(comp);
+
+      // Dry reference target stored on audioCtx
+      audioCtx._dry = comp;
+
+      // White noise buffer for foley
+      const nLen = audioCtx.sampleRate * 1.2;
+      noiseBuffer = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
+      const nd = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < nLen; i++) nd[i] = Math.random() * 2 - 1;
     }
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
 
-  function tone(freq, dur = 0.1, type = 'sine', vol = 0.08, endFreq = null, delay = 0) {
+  function ensureAudio() {
+    if (muted) return null;
+    return ensureAudioCtx();
+  }
+
+  function scheduleMusicBeat() {
+    if (!musicEnabled || document.hidden) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx || !musicGain || ctx.state !== 'running') return;
+
+    const now = ctx.currentTime + 0.03;
+    const stepDur = 0.258; // ~116 BPM eighth-note groove
+    const barPos = musicStep % 8; // 8 eighth-notes = 1 bar per chord
+    const chordIdx = Math.floor(musicStep / 8) % MUSIC_CHORDS.length;
+    const barCycle = Math.floor(musicStep / 32);
+    const chord = MUSIC_CHORDS[chordIdx];
+
+    // Layer 1: Bright warm chord pad on beat 1 of each bar
+    if (barPos === 0) {
+      const padDur = stepDur * 8.2;
+      chord.pad.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.detune.value = (idx - 1) * 4;
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(760, now);
+        filt.frequency.linearRampToValueAtTime(1080, now + padDur * 0.4);
+        filt.frequency.linearRampToValueAtTime(640, now + padDur);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.026, now + 0.22);
+        g.gain.setValueAtTime(0.022, now + padDur - 0.5);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + padDur);
+        osc.connect(filt);
+        filt.connect(g);
+        g.connect(musicGain);
+        if (reverbNode) g.connect(reverbNode);
+        osc.start(now);
+        osc.stop(now + padDur + 0.08);
+      });
+    }
+
+    // Layer 2: Groovy syncopated bassline
+    if (barPos === 0 || barPos === 3 || barPos === 6) {
+      const bassFreq = barPos === 6 ? chord.root * 0.75 : chord.root * 0.5;
+      const bass = ctx.createOscillator();
+      const bf = ctx.createBiquadFilter();
+      const bg = ctx.createGain();
+      bass.type = 'triangle';
+      bass.frequency.setValueAtTime(bassFreq, now);
+      bf.type = 'lowpass';
+      bf.frequency.setValueAtTime(340, now);
+      const bDur = barPos === 3 ? stepDur * 2.1 : stepDur * 1.65;
+      bg.gain.setValueAtTime(0.0001, now);
+      bg.gain.linearRampToValueAtTime(0.085, now + 0.018);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + bDur);
+      bass.connect(bf);
+      bf.connect(bg);
+      bg.connect(musicGain);
+      bass.start(now);
+      bass.stop(now + bDur + 0.04);
+    }
+
+    // Layer 3: Bouncy marimba/kalimba arpeggio melody
+    const accent = barPos === 0 || barPos === 2 || barPos === 4 || barPos === 6;
+    const playNote = accent || Math.random() < 0.72;
+    if (playNote) {
+      const rawNote = chord.arp[barPos];
+      const octaveBoost = (barCycle % 2 === 1 && barPos === 4) ? 2 : 1;
+      const note = rawNote * octaveBoost;
+      const osc = ctx.createOscillator();
+      const over = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(note, now);
+      over.type = 'sine';
+      over.frequency.setValueAtTime(note * 2, now);
+      const overG = ctx.createGain();
+      overG.gain.value = 0.22;
+      const dur = accent ? 0.42 : 0.28;
+      const peak = accent ? 0.048 : 0.032;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(g);
+      over.connect(overG);
+      overG.connect(g);
+      g.connect(musicGain);
+      if (reverbNode) {
+        const send = ctx.createGain();
+        send.gain.value = 0.34;
+        g.connect(send);
+        send.connect(reverbNode);
+      }
+      osc.start(now);
+      over.start(now);
+      osc.stop(now + dur + 0.05);
+      over.stop(now + dur + 0.05);
+    }
+
+    // Layer 4: Light soft percussion (muted kick + brushed off-beat hi-hat)
+    if (barPos === 0 || barPos === 4) {
+      const kick = ctx.createOscillator();
+      const kg = ctx.createGain();
+      kick.type = 'sine';
+      kick.frequency.setValueAtTime(118, now);
+      kick.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+      kg.gain.setValueAtTime(0.0001, now);
+      kg.gain.linearRampToValueAtTime(0.095, now + 0.006);
+      kg.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+      kick.connect(kg);
+      kg.connect(musicGain);
+      kick.start(now);
+      kick.stop(now + 0.15);
+    }
+    if (noiseBuffer && (barPos % 2 === 1)) {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 5400;
+      const hg = ctx.createGain();
+      hg.gain.setValueAtTime(0.0001, now);
+      hg.gain.linearRampToValueAtTime(0.022, now + 0.004);
+      hg.gain.exponentialRampToValueAtTime(0.0001, now + 0.048);
+      src.connect(hp);
+      hp.connect(hg);
+      hg.connect(musicGain);
+      src.start(now);
+      src.stop(now + 0.06);
+    }
+
+    musicStep += 1;
+  }
+
+  function startMusicLoop() {
+    if (musicTimer || !musicEnabled) return;
+    ensureAudioCtx();
+    if (musicGain && audioCtx) {
+      musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      musicGain.gain.setTargetAtTime(0.56, audioCtx.currentTime, 0.2);
+    }
+    scheduleMusicBeat();
+    musicTimer = setInterval(scheduleMusicBeat, 258);
+  }
+
+  function stopMusicLoop() {
+    if (musicTimer) {
+      clearInterval(musicTimer);
+      musicTimer = null;
+    }
+    if (musicGain && audioCtx) {
+      musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      musicGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.18);
+    }
+  }
+
+  function routeOut(ctx, node, wetAmt = 0.25) {
+    node.connect(ctx._dry);
+    if (wetAmt > 0 && reverbNode) {
+      const send = ctx.createGain();
+      send.gain.value = wetAmt;
+      node.connect(send);
+      send.connect(reverbNode);
+    }
+  }
+
+  function playTone(freq, dur, type = 'sine', vol = 0.1, endFreq = null, delay = 0, wet = 0.25) {
     const ctx = ensureAudio();
     if (!ctx) return;
-    const now = ctx.currentTime + delay;
+    const t = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.frequency.setValueAtTime(freq, t);
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t + dur);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.02);
+    routeOut(ctx, gain, wet);
+    osc.start(t);
+    osc.stop(t + dur + 0.03);
+  }
+
+  function playNoise(dur, filterFreq, endFilterFreq, filterType, Q, vol, delay = 0, wet = 0.2) {
+    const ctx = ensureAudio();
+    if (!ctx || !noiseBuffer) return;
+    const t = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const filt = ctx.createBiquadFilter();
+    filt.type = filterType;
+    filt.Q.value = Q;
+    filt.frequency.setValueAtTime(filterFreq, t);
+    if (endFilterFreq !== null) filt.frequency.exponentialRampToValueAtTime(Math.max(60, endFilterFreq), t + dur);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.014);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(filt);
+    filt.connect(gain);
+    routeOut(ctx, gain, wet);
+    src.start(t);
+    src.stop(t + dur + 0.03);
   }
 
   const sfx = {
-    step() { tone(360, 0.07, 'triangle', 0.06, 520); },
+    click() {
+      playTone(540, 0.045, 'triangle', 0.055, 380, 0, 0.08);
+    },
+    diceRoll() {
+      // Wooden dice clatter across tabletop
+      [0, 0.055, 0.115, 0.18, 0.255].forEach((d, i) => {
+        const pitch = 780 + Math.random() * 520 - i * 60;
+        playNoise(0.042, pitch, pitch * 0.65, 'bandpass', 3.5, 0.11 - i * 0.014, d, 0.25);
+        playTone(190 + Math.random() * 140, 0.035, 'triangle', 0.04, 110, d, 0.15);
+      });
+    },
+    step() {
+      // Warm tactile wooden pawn tap
+      playTone(235, 0.065, 'triangle', 0.12, 115, 0, 0.18);
+      playNoise(0.032, 950, 420, 'bandpass', 2.4, 0.06, 0, 0.14);
+    },
     ladder() {
-      tone(392, 0.14, 'triangle', 0.08, 494, 0);
-      tone(523, 0.14, 'triangle', 0.08, 659, 0.09);
-      tone(784, 0.22, 'sine', 0.09, 880, 0.18);
+      // Ascending marimba/harp climb with harmonic shimmer
+      const notes = [392, 494, 587, 784, 988];
+      notes.forEach((f, i) => {
+        const d = i * 0.075;
+        playTone(f, 0.26, 'triangle', 0.095, f * 1.005, d, 0.45);
+        playTone(f * 2, 0.18, 'sine', 0.038, f * 2, d, 0.5);
+      });
     },
     snake() {
-      tone(520, 0.28, 'sawtooth', 0.045, 160);
-      tone(320, 0.22, 'triangle', 0.04, 120, 0.08);
+      // Slippery hiss + ominous downward gliss
+      playNoise(0.42, 4200, 1200, 'bandpass', 2.8, 0.12, 0, 0.35);
+      playTone(490, 0.36, 'sawtooth', 0.048, 120, 0.02, 0.3);
+      playTone(245, 0.34, 'triangle', 0.06, 72, 0.06, 0.25);
     },
     bite() {
-      tone(190, 0.18, 'sawtooth', 0.09, 68);
-      tone(140, 0.22, 'square', 0.05, 55, 0.06);
+      // Heavy sub-bass thud + snap + serpent snarl
+      playTone(135, 0.26, 'sine', 0.22, 38, 0, 0.28);
+      playTone(195, 0.19, 'sawtooth', 0.09, 58, 0, 0.32);
+      playNoise(0.16, 2600, 620, 'bandpass', 1.8, 0.16, 0, 0.28);
     },
-    focus() { tone(660, 0.12, 'sine', 0.07, 990); },
+    focus() {
+      // Crystalline gold gem chime
+      playTone(880, 0.28, 'sine', 0.085, 880, 0, 0.5);
+      playTone(1318, 0.34, 'sine', 0.06, 1318, 0.055, 0.55);
+      playTone(1760, 0.22, 'triangle', 0.028, 1760, 0.09, 0.6);
+    },
+    nudge(up) {
+      // Mechanical brass click up or down
+      const f = up ? 660 : 440;
+      playTone(f, 0.06, 'triangle', 0.08, up ? 820 : 340, 0, 0.15);
+      playNoise(0.028, up ? 2400 : 1500, null, 'highpass', 1.2, 0.04, 0, 0.1);
+    },
     bait() {
-      tone(580, 0.14, 'triangle', 0.07, 740, 0);
-      tone(740, 0.16, 'triangle', 0.07, 520, 0.12);
+      // Expressive hollow lure whistle with breathy air
+      playTone(620, 0.16, 'sine', 0.09, 860, 0, 0.45);
+      playTone(860, 0.24, 'sine', 0.09, 560, 0.15, 0.48);
+      playNoise(0.32, 1800, 1200, 'bandpass', 5.0, 0.035, 0.02, 0.38);
     },
     tide() {
-      tone(110, 0.45, 'sawtooth', 0.04, 165);
-      tone(220, 0.3, 'sine', 0.05, 140, 0.12);
+      // Deep wave surge + rising bubble pops
+      playNoise(0.68, 260, 680, 'lowpass', 1.6, 0.18, 0, 0.42);
+      playTone(76, 0.55, 'sawtooth', 0.05, 52, 0, 0.35);
+      [0.12, 0.28, 0.42, 0.56].forEach((d, i) => {
+        playTone(280 + i * 75, 0.09, 'sine', 0.055, 520 + i * 110, d, 0.32);
+      });
     },
     escape() {
-      tone(523, 0.14, 'triangle', 0.09, 523, 0);
-      tone(659, 0.14, 'triangle', 0.09, 659, 0.1);
-      tone(784, 0.26, 'sine', 0.1, 1046, 0.2);
+      // Bright triumphant chord swell
+      [523, 659, 784, 1046].forEach((f, i) => {
+        playTone(f, 0.46, 'triangle', 0.08, f, i * 0.075, 0.52);
+        playTone(f * 2, 0.3, 'sine', 0.025, f * 2, i * 0.075 + 0.03, 0.58);
+      });
     },
     win() {
-      [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.24, 'triangle', 0.09, f, i * 0.11));
+      // Victory brass-bell fanfare
+      const seq = [
+        [523, 0], [659, 0.11], [784, 0.22],
+        [1046, 0.34], [784, 0.34], [659, 0.34]
+      ];
+      seq.forEach(([f, d]) => {
+        playTone(f, 0.55, 'triangle', 0.09, f, d, 0.55);
+        playTone(f * 0.5, 0.5, 'sine', 0.045, f * 0.5, d, 0.4);
+      });
     },
     lose() {
-      [330, 277, 220, 146].forEach((f, i) => tone(f, 0.28, 'sawtooth', 0.05, f * 0.9, i * 0.14));
+      // Dark descending Swarm chord
+      playNoise(0.5, 1600, 320, 'bandpass', 2.0, 0.09, 0, 0.4);
+      [294, 262, 220, 147].forEach((f, i) => {
+        playTone(f, 0.48, 'sawtooth', 0.045, f * 0.92, i * 0.13, 0.45);
+        playTone(f * 0.5, 0.5, 'sine', 0.06, f * 0.46, i * 0.13, 0.38);
+      });
     }
   };
 
   // === COORDINATE HELPERS ===
   function tileToRC(tile) {
     const idx = tile - 1;
-    const rowFromBottom = Math.floor(idx / 10); // 0 = bottom (1-10), 9 = top (91-100)
+    const rowFromBottom = Math.floor(idx / 10);
     const offset = idx % 10;
     const col = rowFromBottom % 2 === 0 ? offset : 9 - offset;
     const rowFromTop = 9 - rowFromBottom;
@@ -1128,7 +1622,9 @@
   let difficulty = 'hunter';
   let state = null;
   let toastTimer = null;
+  let view3D = true;
 
+  const boardStageEl = document.getElementById('boardStage');
   const boardGridEl = document.getElementById('boardGrid');
   const boardSvgEl = document.getElementById('boardSvg');
   const tideOverlayEl = document.getElementById('tideOverlay');
@@ -1178,18 +1674,27 @@
   function drawBoardOverlay(intents = [], previewPath = null) {
     const parts = [];
     parts.push(`<defs>
-      <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#e7b854" flood-opacity="0.55"/>
-      </filter>
-      <filter id="shadowDark" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.6"/>
-      </filter>
+      <linearGradient id="ladderRail" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8b5a19"/>
+        <stop offset="45%" stop-color="#f7ce68"/>
+        <stop offset="100%" stop-color="#9e6c20"/>
+      </linearGradient>
+      <linearGradient id="snakeBody" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff6961"/>
+        <stop offset="50%" stop-color="#c92c32"/>
+        <stop offset="100%" stop-color="#7c191d"/>
+      </linearGradient>
+      <radialGradient id="snakeHeadGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ff8c7a"/>
+        <stop offset="55%" stop-color="#d63136"/>
+        <stop offset="100%" stop-color="#5c0d11"/>
+      </radialGradient>
       <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-        <path d="M0,1 L7,4 L0,7 Z" fill="#f05a5b"/>
+        <path d="M0,1 L7,4 L0,7 Z" fill="#ff6a6b"/>
       </marker>
     </defs>`);
 
-    // Ladders
+    // 3D Sculpted Brass Ladders with cast ground shadows
     for (const [fromStr, to] of Object.entries(LADDERS)) {
       const from = Number(fromStr);
       const a = tileCenterPct(from);
@@ -1198,26 +1703,42 @@
       const x2 = b.x * 10, y2 = b.y * 10;
       const dx = x2 - x1, dy = y2 - y1;
       const len = Math.hypot(dx, dy);
-      const nx = -dy / len * 13, ny = dx / len * 13;
+      const nx = -dy / len * 13.5, ny = dx / len * 13.5;
+      const shX = 6, shY = 9;
+      const steps = Math.max(4, Math.round(len / 44));
 
-      parts.push(`<g filter="url(#shadowDark)">`);
-      // Rails
-      parts.push(`<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="#9e6d24" stroke-width="9" stroke-linecap="round"/>`);
-      parts.push(`<line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}" stroke="#9e6d24" stroke-width="9" stroke-linecap="round"/>`);
-      parts.push(`<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="#e7b854" stroke-width="4" stroke-linecap="round"/>`);
-      parts.push(`<line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}" stroke="#e7b854" stroke-width="4" stroke-linecap="round"/>`);
-      // Rungs
-      const steps = Math.max(4, Math.round(len / 46));
+      // Ground cast shadow
+      parts.push(`<g opacity="0.45">`);
+      parts.push(`<line x1="${x1 + nx + shX}" y1="${y1 + ny + shY}" x2="${x2 + nx + shX}" y2="${y2 + ny + shY}" stroke="#000" stroke-width="11" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 - nx + shX}" y1="${y1 - ny + shY}" x2="${x2 - nx + shX}" y2="${y2 - ny + shY}" stroke="#000" stroke-width="11" stroke-linecap="round"/>`);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const rx = x1 + dx * t + shX;
+        const ry = y1 + dy * t + shY;
+        parts.push(`<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#000" stroke-width="6.5" stroke-linecap="round"/>`);
+      }
+      parts.push(`</g>`);
+
+      // Ladder 3D rungs
       for (let i = 1; i < steps; i++) {
         const t = i / steps;
         const rx = x1 + dx * t;
         const ry = y1 + dy * t;
-        parts.push(`<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/>`);
+        parts.push(`<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#6b4410" stroke-width="8.5" stroke-linecap="round"/>`);
+        parts.push(`<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#e9b84f" stroke-width="5" stroke-linecap="round"/>`);
+        parts.push(`<line x1="${rx + nx}" y1="${ry + ny - 1.2}" x2="${rx - nx}" y2="${ry - ny - 1.2}" stroke="#fff1ba" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>`);
       }
-      parts.push(`</g>`);
+
+      // Ladder 3D cylindrical rails
+      parts.push(`<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="#59360b" stroke-width="12" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}" stroke="#59360b" stroke-width="12" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="url(#ladderRail)" stroke-width="7.5" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}" stroke="url(#ladderRail)" stroke-width="7.5" stroke-linecap="round"/>`);
+      parts.push(`<line x1="${x1 + nx - 1.5}" y1="${y1 + ny - 1.5}" x2="${x2 + nx - 1.5}" y2="${y2 + ny - 1.5}" stroke="#fff5ca" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`);
+      parts.push(`<line x1="${x1 - nx - 1.5}" y1="${y1 - ny - 1.5}" x2="${x2 - nx - 1.5}" y2="${y2 - ny - 1.5}" stroke="#fff5ca" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`);
     }
 
-    // Snakes (curved serpentine body)
+    // 3D Glossy Sculpted Serpents with offset cast shadows
     for (const [headStr, tail] of Object.entries(SNAKES)) {
       const head = Number(headStr);
       const a = tileCenterPct(head);
@@ -1227,25 +1748,39 @@
       const dx = x2 - x1, dy = y2 - y1;
       const len = Math.hypot(dx, dy);
       const nx = -dy / len, ny = dx / len;
-      const amp = Math.min(48, Math.max(24, len * 0.14));
+      const amp = Math.min(52, Math.max(26, len * 0.15));
       const c1x = x1 + dx * 0.3 + nx * amp;
       const c1y = y1 + dy * 0.3 + ny * amp;
       const c2x = x1 + dx * 0.68 - nx * amp;
       const c2y = y1 + dy * 0.68 - ny * amp;
       const pathD = `M ${x1} ${y1} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${x2} ${y2}`;
+      const shadowD = `M ${x1 + 7} ${y1 + 10} C ${c1x + 7} ${c1y + 10}, ${c2x + 7} ${c2y + 10}, ${x2 + 6} ${y2 + 9}`;
 
-      parts.push(`<g filter="url(#shadowDark)">`);
-      parts.push(`<path d="${pathD}" fill="none" stroke="#531719" stroke-width="16" stroke-linecap="round"/>`);
-      parts.push(`<path d="${pathD}" fill="none" stroke="#d44345" stroke-width="10" stroke-linecap="round"/>`);
-      parts.push(`<path d="${pathD}" fill="none" stroke="#ff9473" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.8"/>`);
-      // Snake head
-      parts.push(`<circle cx="${x1}" cy="${y1}" r="12" fill="#e8494c" stroke="#470e10" stroke-width="3"/>`);
-      parts.push(`<circle cx="${x1 - 4}" cy="${y1 - 3}" r="2.3" fill="#ffe98a"/>`);
-      parts.push(`<circle cx="${x1 + 4}" cy="${y1 - 3}" r="2.3" fill="#ffe98a"/>`);
-      parts.push(`<path d="M ${x1} ${y1 + 10} L ${x1 - 4} ${y1 + 17} M ${x1} ${y1 + 10} L ${x1 + 4} ${y1 + 17}" stroke="#ff6c7b" stroke-width="2"/>`);
-      // Tail dot
-      parts.push(`<circle cx="${x2}" cy="${y2}" r="4.5" fill="#9c292b"/>`);
-      parts.push(`</g>`);
+      // Cast shadow
+      parts.push(`<path d="${shadowD}" fill="none" stroke="rgba(0,0,0,0.48)" stroke-width="19" stroke-linecap="round"/>`);
+      // Dark underbelly outline
+      parts.push(`<path d="${pathD}" fill="none" stroke="#420d10" stroke-width="19" stroke-linecap="round"/>`);
+      // Main rounded body
+      parts.push(`<path d="${pathD}" fill="none" stroke="url(#snakeBody)" stroke-width="13" stroke-linecap="round"/>`);
+      // Dorsal diamond scales pattern
+      parts.push(`<path d="${pathD}" fill="none" stroke="#ffb085" stroke-width="5" stroke-dasharray="6 14" stroke-linecap="round" opacity="0.65"/>`);
+      // Glossy top spine highlight
+      parts.push(`<path d="${pathD}" fill="none" stroke="rgba(255,235,220,0.52)" stroke-width="2.4" stroke-linecap="round"/>`);
+
+      // Tail cap
+      parts.push(`<circle cx="${x2}" cy="${y2}" r="5.5" fill="#6d171a" stroke="#300608" stroke-width="2"/>`);
+
+      // 3D Sculpted Snake Head
+      parts.push(`<circle cx="${x1 + 4}" cy="${y1 + 6}" r="14.5" fill="rgba(0,0,0,0.45)"/>`);
+      parts.push(`<circle cx="${x1}" cy="${y1}" r="14" fill="url(#snakeHeadGrad)" stroke="#420b0d" stroke-width="3"/>`);
+      parts.push(`<ellipse cx="${x1 - 4}" cy="${y1 - 6}" rx="6" ry="3.2" fill="rgba(255,230,220,0.42)" transform="rotate(-18 ${x1 - 4} ${y1 - 6})"/>`);
+      // Glowing slit eyes
+      parts.push(`<circle cx="${x1 - 5}" cy="${y1 - 2}" r="3.2" fill="#ffe985" stroke="#36090b" stroke-width="1"/>`);
+      parts.push(`<circle cx="${x1 + 5}" cy="${y1 - 2}" r="3.2" fill="#ffe985" stroke="#36090b" stroke-width="1"/>`);
+      parts.push(`<ellipse cx="${x1 - 5}" cy="${y1 - 2}" rx="0.9" ry="2.2" fill="#1b0506"/>`);
+      parts.push(`<ellipse cx="${x1 + 5}" cy="${y1 - 2}" rx="0.9" ry="2.2" fill="#1b0506"/>`);
+      // Forked tongue
+      parts.push(`<path d="M ${x1} ${y1 + 11} L ${x1} ${y1 + 16} L ${x1 - 4.5} ${y1 + 21} M ${x1} ${y1 + 16} L ${x1 + 4.5} ${y1 + 21}" stroke="#ff6c7b" stroke-width="2.2" stroke-linecap="round" fill="none"/>`);
     }
 
     // Stalker telegraphed intent arcs
@@ -1253,18 +1788,18 @@
       if (!intent.targetRunner || intent.nextTile === intent.fromTile) continue;
       const a = tileCenterPct(intent.fromTile);
       const b = tileCenterPct(intent.nextTile);
-      parts.push(`<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" stroke="#f05a5b" stroke-width="4" stroke-dasharray="8 6" opacity="0.8" marker-end="url(#arrowRed)"/>`);
+      parts.push(`<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" stroke="#ff6a6b" stroke-width="4.5" stroke-dasharray="8 6" opacity="0.88" marker-end="url(#arrowRed)"/>`);
     }
 
-    // Selected runner move preview jump arc
+    // Selected runner move preview arc
     if (previewPath) {
       const a = tileCenterPct(previewPath.from);
       const b = tileCenterPct(previewPath.land);
-      parts.push(`<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" stroke="#4fd1e8" stroke-width="4.5" stroke-dasharray="9 6" opacity="0.9"/>`);
+      parts.push(`<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" stroke="#5ee3f8" stroke-width="5" stroke-dasharray="9 6" opacity="0.95"/>`);
       if (previewPath.final !== previewPath.land) {
         const c = tileCenterPct(previewPath.final);
-        const col = previewPath.kind === 'ladder' ? '#e7b854' : '#f05a5b';
-        parts.push(`<line x1="${b.x * 10}" y1="${b.y * 10}" x2="${c.x * 10}" y2="${c.y * 10}" stroke="${col}" stroke-width="5" stroke-dasharray="6 5" opacity="0.95"/>`);
+        const col = previewPath.kind === 'ladder' ? '#f7ce68' : '#ff6a6b';
+        parts.push(`<line x1="${b.x * 10}" y1="${b.y * 10}" x2="${c.x * 10}" y2="${c.y * 10}" stroke="${col}" stroke-width="5.5" stroke-dasharray="7 5" opacity="0.95"/>`);
       }
     }
 
@@ -1276,7 +1811,7 @@
     const cfg = DIFFICULTIES[difficulty];
     state = {
       turn: 1,
-      phase: 'player', // 'player' | 'swarm' | 'over'
+      phase: 'player',
       busy: false,
       focus: cfg.startFocus,
       tideRow: 0,
@@ -1284,7 +1819,7 @@
       runners: RUNNER_META.map(m => ({
         ...m,
         tile: 1,
-        status: 'active', // 'active' | 'escaped' | 'dead'
+        status: 'active',
         movedThisTurn: false
       })),
       stalkers: STALKER_META.map((m, idx) => ({
@@ -1297,13 +1832,13 @@
       selectedDieIdx: 0,
       logs: []
     };
-    rollDiceForTurn();
+    rollDiceForTurn(false);
     addLog(`New game (${cfg.label}). Escape 2 of 3 Runners before the Tide catches you!`, 'good');
     document.getElementById('endModal').classList.remove('open');
     render();
   }
 
-  function rollDiceForTurn() {
+  function rollDiceForTurn(withSound = true) {
     const active = state.runners.filter(r => r.status === 'active');
     state.dice = active.map(() => ({
       value: 1 + Math.floor(Math.random() * 6),
@@ -1311,6 +1846,7 @@
       mod: 0
     }));
     active.forEach(r => (r.movedThisTurn = false));
+    if (withSound) sfx.diceRoll();
     autoSelectNext();
   }
 
@@ -1330,27 +1866,18 @@
     bannerToastEl.textContent = text;
     bannerToastEl.className = 'banner-toast show' + (cls ? ' ' + cls : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      bannerToastEl.classList.remove('show');
-    }, 1850);
+    toastTimer = setTimeout(() => bannerToastEl.classList.remove('show'), 1850);
   }
 
   function computePreview(runner, die) {
     if (!runner || !die || runner.status !== 'active' || runner.movedThisTurn || die.used) return null;
     const from = runner.tile;
-    const raw = from + die.value;
-    const land = Math.min(100, raw);
+    const land = Math.min(100, from + die.value);
     let final = land;
     let kind = 'normal';
-    if (land === 100) {
-      kind = 'escape';
-    } else if (LADDERS[land]) {
-      final = LADDERS[land];
-      kind = 'ladder';
-    } else if (SNAKES[land]) {
-      final = SNAKES[land];
-      kind = 'snake';
-    }
+    if (land === 100) kind = 'escape';
+    else if (LADDERS[land]) { final = LADDERS[land]; kind = 'ladder'; }
+    else if (SNAKES[land]) { final = SNAKES[land]; kind = 'snake'; }
     const focusGain = kind === 'normal' ? (FOCUS_TILES.has(final) ? 2 : 1) : 0;
     const stalkerThreat = state.stalkers.some(s => Math.abs(s.tile - final) <= s.speed && final < 100);
     return { from, land, final, kind, focusGain, stalkerThreat, rolled: die.value };
@@ -1360,7 +1887,6 @@
     const activeRunners = state.runners.filter(r => r.status === 'active');
     return state.stalkers.map(s => {
       if (activeRunners.length === 0) return { stalker: s, fromTile: s.tile, nextTile: s.tile, targetRunner: null };
-      // Pick closest active runner by track distance (tie-break higher tile = closer to goal)
       let target = activeRunners[0];
       let bestDist = Math.abs(target.tile - s.tile);
       for (const r of activeRunners) {
@@ -1382,14 +1908,10 @@
     const runner = state.runners[state.selectedRunnerId];
     const die = state.dice[state.selectedDieIdx];
     const prev = computePreview(runner, die);
-    if (prev && (tileNum === prev.land || tileNum === prev.final)) {
-      executeMove();
-    }
+    if (prev && (tileNum === prev.land || tileNum === prev.final)) executeMove();
   }
 
-  function sleep(ms) {
-    return new Promise(res => setTimeout(res, ms));
-  }
+  const sleep = ms => new Promise(res => setTimeout(res, ms));
 
   async function executeMove() {
     if (state.phase !== 'player' || state.busy) return;
@@ -1413,21 +1935,21 @@
       addLog(`${runner.name} escaped through Tile 100! (+2 Focus morale)`, 'good');
       showToast(`${runner.name} Escaped!`, 'good');
       render();
-      await sleep(360);
+      await sleep(380);
     } else if (prev.kind === 'ladder') {
       runner.tile = prev.final;
       sfx.ladder();
       addLog(`${runner.name} climbed ladder ${prev.land} → ${prev.final}!`, 'good');
       showToast(`Ladder ${prev.land} → ${prev.final}`, 'good');
       render();
-      await sleep(380);
+      await sleep(400);
     } else if (prev.kind === 'snake') {
       runner.tile = prev.final;
       sfx.snake();
       addLog(`${runner.name} hit snake ${prev.land} → ${prev.final}!`, 'danger');
       showToast(`Snake Bite! ↓ ${prev.final}`, 'danger');
       render();
-      await sleep(380);
+      await sleep(400);
       if (tileRowNum(runner.tile) <= state.tideRow) {
         runner.status = 'dead';
         addLog(`${runner.name} fell straight into the Venom Tide!`, 'danger');
@@ -1448,15 +1970,10 @@
       await sleep(160);
     }
 
-    if (checkEndGame()) {
-      state.busy = false;
-      render();
-      return;
-    }
+    if (checkEndGame()) { state.busy = false; render(); return; }
 
     const remainingActive = state.runners.filter(r => r.status === 'active' && !r.movedThisTurn);
     const remainingDice = state.dice.filter(d => !d.used);
-
     if (remainingActive.length === 0 || remainingDice.length === 0) {
       await runSwarmTurn();
     } else {
@@ -1473,7 +1990,6 @@
     await sleep(320);
 
     const cfg = DIFFICULTIES[difficulty];
-    // Move each stalker sequentially toward its target
     for (const s of state.stalkers) {
       const activeRunners = state.runners.filter(r => r.status === 'active');
       if (activeRunners.length === 0) break;
@@ -1497,7 +2013,6 @@
         await sleep(320);
       }
 
-      // Check strike on any active runner at same tile
       const struck = state.runners.filter(r => r.status === 'active' && r.tile === s.tile);
       for (const victim of struck) {
         const backTo = Math.max(1, victim.tile - cfg.knockback);
@@ -1506,7 +2021,7 @@
         addLog(`${s.name} struck ${victim.name}! Knocked back to ${backTo}.`, 'danger');
         showToast(`${s.name} hit ${victim.name}! -${cfg.knockback}`, 'danger');
         render();
-        await sleep(360);
+        await sleep(380);
         if (tileRowNum(victim.tile) <= state.tideRow) {
           victim.status = 'dead';
           addLog(`${victim.name} was hurled into the Venom Tide and lost!`, 'danger');
@@ -1517,13 +2032,8 @@
       }
     }
 
-    if (checkEndGame()) {
-      state.busy = false;
-      render();
-      return;
-    }
+    if (checkEndGame()) { state.busy = false; render(); return; }
 
-    // Venom Tide countdown
     state.turnsUntilTide -= 1;
     if (state.turnsUntilTide <= 0 && state.tideRow < 10) {
       state.tideRow += 1;
@@ -1531,7 +2041,6 @@
       sfx.tide();
       addLog(`VENOM TIDE surged over Row ${state.tideRow}!`, 'tide');
       showToast(`Tide Flooded Row ${state.tideRow}!`, 'tide');
-      // Check dissolved runners
       for (const r of state.runners) {
         if (r.status === 'active' && tileRowNum(r.tile) <= state.tideRow) {
           r.status = 'dead';
@@ -1539,19 +2048,14 @@
         }
       }
       render();
-      await sleep(550);
+      await sleep(580);
     }
 
-    if (checkEndGame()) {
-      state.busy = false;
-      render();
-      return;
-    }
+    if (checkEndGame()) { state.busy = false; render(); return; }
 
-    // Next player turn
     state.turn += 1;
     state.phase = 'player';
-    rollDiceForTurn();
+    rollDiceForTurn(true);
     state.busy = false;
     render();
   }
@@ -1566,7 +2070,7 @@
     die.value = nextVal;
     die.mod += delta;
     state.focus -= 1;
-    sfx.focus();
+    sfx.nudge(delta > 0);
     addLog(`Spent 1 Focus to nudge die to ${die.value}.`);
     render();
   }
@@ -1576,24 +2080,16 @@
     if (state.focus < 2) return;
     const runner = state.runners[state.selectedRunnerId];
     if (!runner || runner.status !== 'active') return;
-    // Find nearest stalker
     let nearest = state.stalkers[0];
     let best = Math.abs(nearest.tile - runner.tile);
     for (const s of state.stalkers) {
       const d = Math.abs(s.tile - runner.tile);
-      if (d < best) {
-        nearest = s;
-        best = d;
-      }
+      if (d < best) { nearest = s; best = d; }
     }
     if (best === 0) return;
     const dir = runner.tile > nearest.tile ? 1 : -1;
-    // Pull up to 2 tiles toward runner, stop 1 tile short if right next to it
     const pull = Math.min(2, Math.max(0, best - 1));
-    if (pull <= 0) {
-      showToast('Stalker already adjacent!', 'danger');
-      return;
-    }
+    if (pull <= 0) { showToast('Stalker already adjacent!', 'danger'); return; }
     nearest.tile += dir * pull;
     state.focus -= 2;
     sfx.bait();
@@ -1606,19 +2102,9 @@
     const escaped = state.runners.filter(r => r.status === 'escaped').length;
     const dead = state.runners.filter(r => r.status === 'dead').length;
     const active = state.runners.filter(r => r.status === 'active').length;
-
-    if (escaped >= 2 && active === 0) {
-      finishGame(true, escaped);
-      return true;
-    }
-    if (escaped >= 3) {
-      finishGame(true, escaped);
-      return true;
-    }
-    if (dead >= 2 || (active === 0 && escaped < 2)) {
-      finishGame(false, escaped);
-      return true;
-    }
+    if (escaped >= 2 && active === 0) { finishGame(true, escaped); return true; }
+    if (escaped >= 3) { finishGame(true, escaped); return true; }
+    if (dead >= 2 || (active === 0 && escaped < 2)) { finishGame(false, escaped); return true; }
     return false;
   }
 
@@ -1653,7 +2139,6 @@
     const preview = state.phase === 'player' ? computePreview(runner, die) : null;
     const intents = computeStalkerIntents();
 
-    // Update tiles classes
     const nextFloodRow = state.tideRow + 1;
     for (const [num, el] of tileEls.entries()) {
       el.classList.remove('flooded', 'flood-warn', 'preview-target', 'preview-ladder', 'preview-snake');
@@ -1670,16 +2155,11 @@
       if (finalEl && preview.final !== preview.land) finalEl.classList.add(cls);
     }
 
-    // Tide visual height
     tideOverlayEl.style.height = `${state.tideRow * 10}%`;
-
-    // SVG overlay
+    tideOverlayEl.classList.toggle('active', state.tideRow > 0);
     drawBoardOverlay(intents, preview);
 
-    // Pieces layer (pawns + intent badges + preview pin)
     piecesLayerEl.innerHTML = '';
-
-    // Offsets when multiple pieces share a tile
     const byTile = new Map();
     for (const r of state.runners) {
       if (r.status !== 'active') continue;
@@ -1693,14 +2173,15 @@
 
     const offsets = {
       1: [[0, 0]],
-      2: [[-1.9, -0.8], [1.9, 0.8]],
-      3: [[-2.1, 1.3], [2.1, 1.3], [0, -2.0]],
-      4: [[-2, -1.6], [2, -1.6], [-2, 1.6], [2, 1.6]]
+      2: [[-2.4, 0.4], [2.4, -0.4]],
+      3: [[-2.8, 2.2], [2.8, 2.2], [0, -2.6]],
+      4: [[-2.5, -2.1], [2.5, -2.1], [-2.5, 2.1], [2.5, 2.1]]
     };
 
     for (const [tileNum, list] of byTile.entries()) {
       const center = tileCenterPct(tileNum);
       const offs = offsets[Math.min(4, list.length)];
+      const isShared = list.length >= 2;
       list.forEach((entry, i) => {
         const [ox, oy] = offs[i % offs.length];
         const px = center.x + ox;
@@ -1709,16 +2190,18 @@
         if (entry.type === 'runner') {
           const r = entry.obj;
           el.className = 'pawn'
+            + (isShared ? ' pawn-shared' : '')
             + (state.phase === 'player' && state.selectedRunnerId === r.id ? ' runner-selected' : '')
             + (r.movedThisTurn ? ' runner-done' : '');
           el.style.left = `${px}%`;
           el.style.top = `${py}%`;
-          el.style.background = r.color;
+          el.style.background = r.bg;
           el.textContent = r.code;
           el.title = `${r.name} (Tile ${r.tile})`;
           el.addEventListener('click', () => {
             if (state.phase === 'player' && !state.busy && !r.movedThisTurn) {
               state.selectedRunnerId = r.id;
+              sfx.click();
               render();
             }
           });
@@ -1755,7 +2238,6 @@
       piecesLayerEl.appendChild(pin);
     }
 
-    // Sidebar stats
     statEscapedEl.textContent = `${escapedCount} / 2`;
     statFocusEl.textContent = state.focus;
     statTurnEl.textContent = state.turn;
@@ -1766,7 +2248,6 @@
     phaseBadgeEl.textContent = state.phase === 'swarm' ? 'SWARM TURN' : state.phase === 'over' ? 'GAME OVER' : 'YOUR TURN';
     phaseBadgeEl.className = 'phase-badge' + (state.phase === 'swarm' ? ' swarm' : '');
 
-    // Runners list
     runnersListEl.innerHTML = '';
     for (const r of state.runners) {
       const row = document.createElement('div');
@@ -1778,7 +2259,7 @@
       const statusCls = r.status === 'escaped' ? 'escaped' : r.status === 'dead' ? 'dead' : r.movedThisTurn ? 'moved' : '';
       row.innerHTML = `
         <div class="runner-left">
-          <div class="runner-dot" style="background:${r.color}">${r.code}</div>
+          <div class="runner-dot" style="background:${r.bg}">${r.code}</div>
           <div class="runner-meta">
             <span class="runner-name">${r.name}</span>
             <span class="runner-sub">${r.status === 'active' ? `Row ${tileRowNum(r.tile)}` : r.status === 'escaped' ? 'Cleared Tile 100' : 'Claimed by Tide'}</span>
@@ -1788,13 +2269,13 @@
       row.addEventListener('click', () => {
         if (canSelect && !state.busy) {
           state.selectedRunnerId = r.id;
+          sfx.click();
           render();
         }
       });
       runnersListEl.appendChild(row);
     }
 
-    // Dice pool
     dicePoolEl.innerHTML = '';
     state.dice.forEach((d, idx) => {
       const btn = document.createElement('button');
@@ -1804,6 +2285,7 @@
       btn.addEventListener('click', () => {
         if (d.used || state.phase !== 'player' || state.busy) return;
         state.selectedDieIdx = idx;
+        sfx.click();
         render();
       });
       btn.addEventListener('dblclick', () => {
@@ -1814,12 +2296,10 @@
       dicePoolEl.appendChild(btn);
     });
 
-    // Tactic buttons
     nudgeDownBtn.disabled = !(state.phase === 'player' && !state.busy && state.focus >= 1 && die && !die.used && die.value > 1);
     nudgeUpBtn.disabled = !(state.phase === 'player' && !state.busy && state.focus >= 1 && die && !die.used && die.value < 6);
     baitBtn.disabled = !(state.phase === 'player' && !state.busy && state.focus >= 2 && runner && runner.status === 'active');
 
-    // Preview hint
     if (state.phase === 'swarm') {
       previewHintEl.innerHTML = '<span class="bad">The Swarm is hunting…</span>';
     } else if (preview) {
@@ -1835,8 +2315,6 @@
     }
 
     moveBtnEl.disabled = !(state.phase === 'player' && !state.busy && preview);
-
-    // Log
     logListEl.innerHTML = state.logs.map(l => `<div class="log-item ${l.cls}">${l.text}</div>`).join('');
   }
 
@@ -1846,18 +2324,50 @@
   nudgeUpBtn.addEventListener('click', () => nudgeDie(1));
   baitBtn.addEventListener('click', useBaitWhistle);
 
-  document.getElementById('restartBtn').addEventListener('click', newGame);
-  document.getElementById('playAgainBtn').addEventListener('click', newGame);
+  document.getElementById('restartBtn').addEventListener('click', () => { sfx.click(); newGame(); });
+  document.getElementById('playAgainBtn').addEventListener('click', () => { sfx.click(); newGame(); });
+
+  document.getElementById('viewBtn').addEventListener('click', (e) => {
+    view3D = !view3D;
+    boardStageEl.classList.toggle('flat', !view3D);
+    e.target.textContent = `View: ${view3D ? '3D' : 'Top'}`;
+    sfx.click();
+  });
+
+  document.getElementById('musicBtn').addEventListener('click', (e) => {
+    musicEnabled = !musicEnabled;
+    e.target.textContent = `Music: ${musicEnabled ? 'On' : 'Off'}`;
+    if (musicEnabled) startMusicLoop();
+    else stopMusicLoop();
+    sfx.click();
+  });
 
   document.getElementById('muteBtn').addEventListener('click', (e) => {
     muted = !muted;
-    e.target.textContent = `Sound: ${muted ? 'Off' : 'On'}`;
+    e.target.textContent = `SFX: ${muted ? 'Off' : 'On'}`;
+    if (!muted) sfx.click();
+  });
+
+  // Auto-start soft background music on first user gesture (browser autoplay safe)
+  const unlockMusic = () => {
+    if (musicEnabled) startMusicLoop();
+    document.removeEventListener('pointerdown', unlockMusic);
+    document.removeEventListener('keydown', unlockMusic);
+  };
+  document.addEventListener('pointerdown', unlockMusic);
+  document.addEventListener('keydown', unlockMusic);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopMusicLoop();
+    else if (musicEnabled && audioCtx) startMusicLoop();
   });
 
   document.getElementById('helpBtn').addEventListener('click', () => {
+    sfx.click();
     document.getElementById('helpModal').classList.add('open');
   });
   document.getElementById('closeHelpBtn').addEventListener('click', () => {
+    sfx.click();
     document.getElementById('helpModal').classList.remove('open');
   });
 
@@ -1866,6 +2376,7 @@
     if (!btn) return;
     difficulty = btn.dataset.diff;
     document.querySelectorAll('#diffGroup button').forEach(b => b.classList.toggle('active', b === btn));
+    sfx.click();
     newGame();
   });
 
@@ -1881,6 +2392,7 @@
       const r = state.runners[idx];
       if (r && r.status === 'active' && !r.movedThisTurn) {
         state.selectedRunnerId = idx;
+        sfx.click();
         render();
       }
     } else if (e.key === 'ArrowUp' || e.key === '+') {
